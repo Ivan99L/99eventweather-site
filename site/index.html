@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Météo événementielle et risque météo des événements · 99EventWeather</title>
+<meta name="description" content="Météo événementielle : anticipez le risque météo et climatique de vos événements, phase par phase (montage, exploitation, démontage). Seuils de vent, orages, nacelles, relevés horodatés pour l'assurance événementielle et les décisions d'annulation pour cause de météo. Gratuit, open source.">
+<link rel="canonical" href="https://99eventweather.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://99eventweather.com/">
+<meta property="og:title" content="99EventWeather · Météo événementielle, phase par phase">
+<meta property="og:description" content="Montage, exploitation, démontage : un verdict météo par phase, à partir des prévisions Météo-France. Gratuit et open source.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A100F">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMwRTE2MTQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyQ0M0QUYiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xMSAyNGgyN2E3IDcgMCAxIDAtNy03Ii8+PHBhdGggZD0iTTExIDM0aDM3YTcgNyAwIDEgMS03IDciLz48cGF0aCBkPSJNMTEgNDRoMTciLz48L2c+PC9zdmc+">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<!-- Liens vers les sites du groupe : à vérifier avant la mise en ligne -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "99EventWeather",
+      "url": "https://99eventweather.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Navigateur web (ordinateur, tablette, téléphone)",
+      "inLanguage": "fr",
+      "description": "Météo événementielle et gestion du risque météo des événements : verdict par phase de montage, d'exploitation et de démontage, seuils de vent, orages, module nacelles, relevés horodatés pour l'assurance événementielle.",
+      "keywords": "météo événementielle, risque météo événementiel, risque climatique événementiel, annulation d'événement pour cause de météo, assurance événementielle, vent et structures événementielles, intempéries événement",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "publisher": {"@id": "https://99layers.com/#organisation"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://99layers.com/#organisation",
+      "name": "99LAYERS",
+      "url": "https://99layers.com/",
+      "description": "Direction technique événementielle.",
+      "subOrganization": {"@type": "Organization", "name": "99Vectors", "url": "https://99vectors.fr/", "description": "Bureau d'études structure : note de calcul pour structure événementielle (tentes, scènes, ponts, tribunes, écrans)."}
+    },
+    {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "À partir de quelle vitesse de vent faut-il s'inquiéter pour un événement en extérieur ?", "acceptedAnswer": {"@type": "Answer", "text": "Il n'existe pas de seuil unique. 99EventWeather propose par défaut des pré-alertes à 45, 50 et 60 km/h et un seuil critique à 72 km/h, tous réglables. Pour les nacelles, la limite dépend du modèle : certaines supportent davantage de vent que d'autres, la valeur à retenir est celle de la notice du constructeur. Pour les structures, les valeurs qui font foi sont celles de la notice du fabricant et de la note de calcul pour structure événementielle de chaque tente, scène ou tribune."}}, {"@type": "Question", "name": "L'application remplace-t-elle l'anémomètre sur site ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Dans le cadre de l'arrêté du 25 juillet 2022 fixant les règles de sécurité et les dispositions techniques applicables aux structures provisoires et démontables, les mesures de vent doivent être réalisées au moyen d'un anémomètre, avec un report sur site. 99EventWeather fournit des prévisions pour anticiper et préparer les décisions ; l'application n'a pas vocation à se substituer à cette mesure in situ."}}, {"@type": "Question", "name": "Comment décider d'annuler un événement pour cause de météo ?", "acceptedAnswer": {"@type": "Answer", "text": "Fixez avant l'événement les seuils de vent, d'orage et de pluie qui déclenchent chaque mesure, désignez la personne qui décide, et suivez la prévision par phase. Consultez aussi la vigilance officielle de Météo-France. 99EventWeather aide à la décision, il ne la prend pas à votre place."}}, {"@type": "Question", "name": "Une annulation pour cause de météo est-elle couverte par l'assurance événementielle ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend entièrement de votre contrat : garanties souscrites, seuils, franchises et exclusions. Rapprochez-vous de votre assureur. Garder des relevés horodatés des prévisions et des décisions prises facilite la constitution du dossier."}}, {"@type": "Question", "name": "Quelle est la différence entre risque météo et risque climatique pour un événement ?", "acceptedAnswer": {"@type": "Answer", "text": "Le risque météo concerne les conditions des jours de l'événement : rafales, orage, fortes pluies. Le risque climatique désigne les tendances de fond, comme des épisodes de chaleur plus fréquents ou des orages plus violents, qui influencent les dates, les lieux et les dispositifs à prévoir."}}, {"@type": "Question", "name": "Peut-on utiliser d'autres modèles météo, comme Google WeatherNext 3 ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. En plus des modèles publics de Météo-France et de l'ECMWF, 99EventWeather peut utiliser la Google Weather API, qui s'appuie sur WeatherNext 3, le modèle de prévision météo de Google. Il suffit de saisir votre propre clé Google Maps Platform dans les réglages ; la facturation éventuelle au-delà du quota gratuit est celle de votre compte Google. D'autres fournisseurs pourront être ajoutés de la même manière."}}, {"@type": "Question", "name": "D'où viennent les prévisions de 99EventWeather ?", "acceptedAnswer": {"@type": "Answer", "text": "Des modèles publics de Météo-France (ARPEGE, AROME) pour les premiers jours, puis du modèle du Centre européen ECMWF jusqu'à 10 jours. Ce sont des prévisions, donc incertaines : elles ne remplacent ni la vigilance officielle ni l'observation sur site."}}]}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0A100F; --ink:#EAF2EF; --muted:#9DB0AA; --dim:#6F837D; --line:rgba(255,255,255,.10);
+  --glass:rgba(12,20,18,.62); --teal:#2CC4AF; --teal-d:#1FA996; --ok:#4CC27F; --pre:#F2B705; --al:#EB7A12; --cr:#F0564B;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ios:-apple-system,"SF Pro Text","SF Pro Display","Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- Fond animé piloté par le défilement ---------- */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(120% 80% at 15% 30%,rgba(10,16,15,.82) 0%,rgba(10,16,15,.45) 55%,rgba(10,16,15,.15) 100%),
+  linear-gradient(180deg,rgba(10,16,15,.2),rgba(10,16,15,.55))}
+.hud{position:fixed;left:20px;bottom:18px;z-index:3;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(10,16,15,.7);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:.78rem;color:var(--muted)}
+.hud b{color:var(--ink);font-weight:600}
+.hud i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(44,196,175,.18)}
+.hud .bar{width:90px;height:6px;border-radius:999px;background:linear-gradient(90deg,#6271b7,#39a1d2,#4bbf8e,#a5d16a,#f0d040,#f39c34,#e0503c,#b03272)}
+main,header,footer{position:relative;z-index:2}
+
+/* ---------- En-tête ---------- */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(10,16,15,.55);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:18px;height:70px}
+.logo{color:var(--ink);text-decoration:none;font-weight:800;font-size:1.35rem;letter-spacing:-.035em;line-height:1}
+.logo .lw{color:var(--teal)}
+header nav{margin-left:auto;display:flex;gap:4px}
+header nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:500;font-size:.93rem}
+header nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:var(--teal);color:#04201C;text-decoration:none;font-weight:700;border:1px solid var(--teal);transition:background .15s,transform .05s;white-space:nowrap}
+.btn:hover{background:#4ad6c2}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.2)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.sm{padding:9px 16px;font-size:.9rem}
+header .btn{margin-left:auto}header nav+.btn{margin-left:0}
+@media (max-width:920px){header nav+.btn{margin-left:auto}}
+
+/* ---------- Héros ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:calc(100vh - 70px);padding:40px 0 60px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#9FE9DD;font-weight:600}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(44,196,175,.18)}
+h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.045em;margin:18px 0 20px;text-wrap:balance}
+h1 span{color:var(--teal)}
+.lead{font-size:1.15rem;color:#C2D1CC;max-width:560px;margin:0 0 30px;text-wrap:pretty}
+.lead b{color:var(--ink)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.kpis{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.kpis b{display:block;font-size:1.7rem;letter-spacing:-.02em}
+.kpis span{color:var(--dim);font-size:.85rem}
+
+/* ---------- iPhone 18 Pro : 71,9 × 150,0 mm (fiche Apple) ; Dynamic Island ≈ 14 mm (fuites, non confirmé) ---------- */
+.phone-wrap{display:flex;justify-content:center;perspective:1600px}
+.iphone{position:relative;width:min(330px,78vw);aspect-ratio:71.9/150;border-radius:16%/7.7%;padding:3.1%;
+  background:linear-gradient(145deg,#4A4C50 0%,#1C1D20 14%,#0B0B0D 50%,#1E1F22 86%,#55575B 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 90px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.4);
+  transform:rotateY(-12deg) rotateX(4deg);transition:transform .6s ease}
+.iphone:hover{transform:rotateY(-4deg) rotateX(2deg)}
+.iphone::before{content:"";position:absolute;inset:.9%;border-radius:15.3%/7.35%;background:#000}
+.iphone .btn-l1,.iphone .btn-l2,.iphone .btn-l3,.iphone .btn-r{position:absolute;width:1.2%;background:linear-gradient(90deg,#08090a,#3a3c40);border-radius:2px}
+.iphone .btn-l1{left:-1%;top:16%;height:4%}
+.iphone .btn-l2{left:-1%;top:23.5%;height:7.5%}
+.iphone .btn-l3{left:-1%;top:32.5%;height:7.5%}
+.iphone .btn-r{right:-1%;top:27%;height:11%;transform:scaleX(-1)}
+.screen{position:relative;height:100%;border-radius:13.2%/6.2%;overflow:hidden;background:#F2F2F7;color:#000;font-family:var(--ios);display:flex;flex-direction:column;font-size:clamp(9px,3.3vw,12.5px)}
+.island{position:absolute;top:1.3%;left:50%;transform:translateX(-50%);width:21%;height:3.1%;border-radius:999px;background:#000;z-index:5}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:4.4% 8% 0 9%;height:7.2%;font-weight:600;font-size:1.12em;flex:none}
+.sbar .ic{display:flex;gap:4px;align-items:center}
+.sbar svg{height:.95em;width:auto}
+.app{flex:1;overflow:hidden;padding:2% 4.5% 0;display:flex;flex-direction:column;gap:3.4%}
+.nav-row{display:flex;justify-content:space-between;align-items:center;color:#0E9F8E;font-size:1.05em}
+.large{font-size:2.35em;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+.addr{color:#6C6C70;font-size:.95em;margin-top:-2%}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#E3E3E8;border-radius:9px;padding:2px;font-size:.92em;font-weight:500;position:relative}
+.seg span{text-align:center;padding:5px 0;border-radius:7px;position:relative;z-index:1;transition:color .3s}
+.seg .knob{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/3);background:#fff;border-radius:7px;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.card{background:#fff;border-radius:14px;padding:4% 4.5%;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.verdict{display:flex;align-items:center;gap:10px}
+.vicon{width:2.9em;height:2.9em;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05em;flex:none;transition:background .4s}
+.vtxt b{display:block;font-size:1.22em;letter-spacing:-.01em}
+.vtxt span{color:#6C6C70;font-size:.92em}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4%}
+.metrics div{background:#F2F2F7;border-radius:10px;padding:6px 7px}
+.metrics small{display:block;color:#6C6C70;font-size:.78em}
+.metrics b{font-size:1.15em}
+.hours{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;gap:2px;font-size:.86em}
+.hours svg{width:2em;height:2em;margin:2px auto}
+.hours b{display:block}
+.hours .g{color:#6C6C70;font-size:.9em}
+.hours .hot{color:#D92D20;font-weight:700}
+.rows{padding:1% 4.5%}.rows div{display:flex;justify-content:space-between;padding:2.6% 0;border-bottom:.5px solid #E5E5EA;font-size:.95em}.rows div:last-child{border:0}.rows span{color:#6C6C70}.rows b{font-weight:600}
+.nac{display:flex;align-items:center;gap:8px;background:#FDECEA;color:#B42318;border-radius:12px;padding:3.2% 4%;font-weight:600;animation:nac 1.2s steps(2,start) infinite}
+.nac i{width:.75em;height:.75em;border-radius:50%;background:#F04438;flex:none}
+@keyframes nac{50%{background:#FFF6F5}}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:2.5% 2% 7.5%;background:rgba(249,249,251,.94);border-top:.5px solid rgba(0,0,0,.15);font-size:.72em;color:#8E8E93;text-align:center}
+.tabbar svg{width:2.1em;height:2.1em;display:block;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar .on{color:#0E9F8E}
+.home{position:absolute;bottom:1.1%;left:50%;transform:translateX(-50%);width:35%;height:.55%;border-radius:999px;background:#111;z-index:5}
+
+/* ---------- Sections ---------- */
+section{padding:90px 0}
+.k2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.03em;line-height:1.12;margin:10px 0 14px;text-wrap:balance}
+.sub{color:var(--muted);max-width:640px;margin:0 0 36px;font-size:1.05rem}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px) saturate(1.2)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+.phases>div{padding:28px;border-right:1px solid var(--line)}
+.phases>div:last-child{border-right:0}
+.phases small{color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+.phases b{display:block;font-size:1.35rem;margin:8px 0 10px;letter-spacing:-.01em}
+.st{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
+.st.ok{background:rgba(76,194,127,.15);color:#7FE0A8}.st.pre{background:rgba(242,183,5,.15);color:#F7CD4A}.st.cr{background:rgba(240,86,75,.16);color:#FF8B82}
+.note-ill{color:var(--dim);font-size:.78rem;margin-top:12px}
+.legal-note{display:flex;gap:16px;align-items:flex-start;padding:20px 24px;margin-top:22px;border-color:rgba(242,183,5,.35);background:rgba(40,32,8,.55)}
+.legal-note svg{width:26px;height:26px;flex:none;stroke:#F7CD4A;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.legal-note p{margin:0;color:#E8DFC4}
+.legal-note b{color:#FFE28A}
+.aside-note{color:var(--muted);font-size:.9rem;margin:18px 0 0;max-width:760px}
+.aside-note a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(44,196,175,.6);text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{padding:26px}
+.feat .ico{width:46px;height:46px;border-radius:14px;background:rgba(44,196,175,.14);display:grid;place-items:center}
+.feat .ico svg{width:23px;height:23px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:14px 0 6px;font-size:1.08rem;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--muted);font-size:.95rem}
+.risk{margin-bottom:34px}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:900px}
+.faq-t{font-size:1.15rem;margin:0 0 6px}
+.faq details{border-radius:18px;padding:0}
+.faq summary{cursor:pointer;padding:18px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--teal);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 22px 20px;color:var(--muted)}
+.faq a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(44,196,175,.6);text-underline-offset:3px}
+.offers{align-items:stretch}
+.offers.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:920px){.offers.two{grid-template-columns:1fr}}
+.offer{padding:28px;display:flex;flex-direction:column;gap:6px;position:relative}
+.offer.hl{border-color:rgba(44,196,175,.45);box-shadow:0 0 0 1px rgba(44,196,175,.25) inset}
+.offer h3{margin:4px 0 0;font-size:1.25rem;letter-spacing:-.02em}
+.offer .for{margin:0 0 6px;color:var(--dim);font-size:.9rem}
+.offer ul{margin:4px 0 14px;padding-left:18px;color:var(--muted);font-size:.94rem;display:flex;flex-direction:column;gap:6px}
+.offer ul a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(44,196,175,.6);text-underline-offset:3px}
+.offer .price{margin:auto 0 0;font-weight:700;color:var(--teal)}
+.badge-soon{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:rgba(242,183,5,.14);color:#F7CD4A}
+.alerts{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.channels{display:flex;flex-direction:column;gap:12px}
+.ch{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:20px}
+.ch svg{width:48px;height:48px;flex:none}
+.ch b{display:block;font-size:1.05rem}
+.ch span{color:var(--muted);font-size:.93rem}
+.soon-note{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;color:var(--dim);font-size:.85rem}
+.soon-note i{width:7px;height:7px;border-radius:50%;background:#F7CD4A}
+.msgs{display:flex;flex-direction:column;gap:12px}
+.msg{background:rgba(255,255,255,.96);color:#111;border-radius:18px;padding:12px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.35);max-width:440px}
+.msg.sm{margin-left:40px;max-width:400px}
+.msg.em{margin-left:16px}
+.msg .mh{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.82rem}
+.msg .mh svg{width:22px;height:22px;flex:none}
+.msg .mh span{color:#8A8F98;margin-left:auto;font-size:.76rem}
+.msg p{margin:0;font-size:.92rem;line-height:1.5}
+.msg .st{font-size:.74rem;padding:1px 8px}
+.msg .st.ok{background:#E5F6EC;color:#1F7A4A}.msg .st.pre{background:#FFF3D6;color:#8A5A00}.msg .st.cr{background:#FDE9E7;color:#B4231B}
+@media (max-width:920px){.alerts{grid-template-columns:1fr}.msg.sm,.msg.em{margin-left:0}}
+.cmp-wrap{overflow-x:auto;padding:6px 6px 0}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:.97rem}
+.cmp th,.cmp td{padding:16px 22px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--ink)}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cmp thead th{vertical-align:bottom;padding-top:22px}
+.cmp .pl{display:block;font-size:1.2rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.cmp .pp{display:block;font-size:.85rem;color:var(--teal);font-weight:600;margin-top:4px}
+.cmp .badge-soon{display:inline-block;margin-bottom:8px}
+.cmp .hl{background:rgba(44,196,175,.08);width:28%}
+.cmp thead .hl{border-radius:18px 18px 0 0;box-shadow:inset 0 2px 0 var(--teal)}
+.cmp tfoot td{border-bottom:0;padding:18px 22px 22px}
+.cmp tfoot .hl{border-radius:0 0 18px 18px}
+.cmp .ck{width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cmp .no{color:var(--dim);font-size:1.2rem}
+.soon-btn{color:var(--muted);font-size:.85rem}
+.offer.expert{margin-top:16px;flex-direction:row;align-items:center;gap:32px;flex-wrap:wrap}
+.offer.expert ul{margin:0;flex:1;min-width:260px}
+.offer.expert .price{margin:0}
+@media (max-width:920px){.cmp{table-layout:fixed}.cmp th:first-child,.cmp td:first-child{width:46%}.cmp th,.cmp td{padding:12px 8px;font-size:.84rem;word-break:normal;overflow-wrap:anywhere}.cmp .pl{font-size:.8rem;overflow-wrap:normal}.cmp .pp{font-size:.7rem}.cmp .badge-soon{font-size:.62rem;padding:2px 6px}.cmp .hl{width:29%}.cmp tfoot .btn{padding:7px 10px;font-size:.72rem;white-space:normal}.cmp-wrap{padding:0}.offer.expert{flex-direction:column;align-items:flex-start;gap:8px}}
+.data{width:100%;border-collapse:collapse;font-size:.94rem}
+.data th,.data td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+.data tr:last-child td{border-bottom:0}
+.data th{color:var(--dim);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.tag.opt{background:rgba(255,255,255,.08);color:var(--muted)}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:600;background:rgba(44,196,175,.14);color:#8FEADC}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.partner{padding:34px;display:flex;flex-direction:column;gap:10px}
+.partner .who{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.partner h3{margin:0;font-size:1.4rem;letter-spacing:-.02em}
+.partner p{margin:0;color:var(--muted)}
+.partner a.more{margin-top:auto;padding-top:12px;color:var(--teal);font-weight:600;text-decoration:none}
+.partner a.more:hover{text-decoration:underline}
+.cta{padding:56px;text-align:center;background:linear-gradient(135deg,rgba(44,196,175,.22),rgba(14,159,142,.08)),var(--glass)}
+.cta .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);background:rgba(10,16,15,.82);backdrop-filter:blur(12px);padding:40px 0 70px;color:var(--dim);font-size:.86rem}
+footer .w{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+footer h4{color:var(--ink);font-size:.9rem;margin:0 0 10px}
+footer a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:var(--teal)}
+footer p{margin:0 0 8px}
+
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:28px;text-align:left}
+  .iphone{transform:none;width:min(300px,76vw)}
+  .phases,.grid,.duo,footer .w{grid-template-columns:1fr}
+  .phases>div{border-right:0;border-bottom:1px solid var(--line)}
+  header nav{display:none}
+  section{padding:60px 0}
+  .cta{padding:34px 20px}
+  .data th:nth-child(3),.data td:nth-child(3){display:none}
+}
+@media (max-width:560px){
+  .w{padding:0 18px}
+  header .btn{padding:8px 13px;font-size:.82rem}
+  .kpis{gap:20px}
+  .hud{left:10px;right:10px;bottom:10px;justify-content:center;font-size:.72rem}
+  .hud{display:none}
+  .logo{font-size:1.1rem}
+}
+@media (max-width:370px){.logo{font-size:.98rem}}
+@media (prefers-reduced-motion:reduce){.nac{animation:none}.iphone{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true"><i></i><span id="hudTxt"><b>Vent</b> · 10 m · animation d'illustration</span><span class="bar" id="hudBar"></span></div>
+
+<header><div class="w">
+  <a class="logo" href="./" aria-label="99EventWeather, accueil">99Event<span class="lw">Weather</span></a>
+  <nav aria-label="Navigation"><a href="#phases">Verdict par phase</a><a href="#alertes">Alertes</a><a href="#risque-meteo">Risque météo</a><a href="#services">Services</a><a href="#fonctions">Fonctions</a><a href="#donnees">Données</a><a href="guide.html">Guide</a></nav>
+  <a class="btn sm" href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a>
+</div></header>
+
+<main>
+<div class="w hero">
+  <div>
+    <span class="kicker"><i></i>Montage · Exploitation · Démontage</span>
+    <h1>La météo de vos événements, <span>phase par phase.</span></h1>
+    <p class="lead"><b>Un verdict météo par phase.</b> Saisissez l'adresse et les dates : 99EventWeather compare les prévisions Météo-France à vos seuils de vent, de pluie et d'orage, et signale les créneaux où les nacelles doivent rester au sol.</p>
+    <div class="ctas">
+      <a class="btn" href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a>
+      <a class="btn ghost" href="#phases">Comment ça marche</a>
+    </div>
+    <div class="kpis"><div><b>10 jours</b><span>de prévisions horaires</span></div><div><b>3 phases</b><span>un verdict pour chacune</span></div><div><b>0 €</b><span>sans compte, open source</span></div></div>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="iphone" role="img" aria-label="Aperçu de l'application sur iPhone : verdict météo par phase pour un festival">
+      <span class="btn-l1"></span><span class="btn-l2"></span><span class="btn-l3"></span><span class="btn-r"></span>
+      <div class="screen">
+        <div class="island"></div>
+        <div class="sbar"><span>9:41</span><span class="ic">
+          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#000"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000"/></svg>
+          <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.3 6.8a6.6 6.6 0 0 1 9.4 0l-1.4 1.4a4.6 4.6 0 0 0-6.6 0zM1 4.5a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z" fill="#000"/></svg>
+          <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="#000"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" fill="#000" opacity=".4"/></svg>
+        </span></div>
+        <div class="app">
+          <div class="nav-row"><span>‹ Événements</span><span>Partager</span></div>
+          <h3 class="large">Festival Horizons</h3>
+          <div class="addr">Nantes · 27 → 29 novembre</div>
+          <div class="seg" id="seg"><i class="knob" id="knob"></i><span>Montage</span><span>Exploitation</span><span>Démontage</span></div>
+          <div class="card">
+            <div class="verdict"><span class="vicon" id="vIcon">✓</span><span class="vtxt"><b id="vTitle">Conditions normales</b><span id="vSub">Aucun seuil franchi</span></span></div>
+            <div class="metrics"><div><small>Rafales max</small><b id="mGust">38</b> <small style="display:inline">km/h</small></div><div><small>Pluie</small><b id="mRain">0,2</b> <small style="display:inline">mm</small></div><div><small>Orage</small><b id="mStorm">Non</b></div></div>
+          </div>
+          <div class="card hours" id="hours"></div>
+          <div class="nac" id="nac"><i></i><span id="nacTxt">Nacelles : limite atteinte dim. 13h</span></div>
+          <div class="card rows">
+            <div><span>Vent · seuils</span><b>45 · 50 · 60 · 72</b></div>
+            <div><span>Nacelles · limite réglée</span><b id="nacVal">29 / 35 km/h</b></div>
+            <div><span>Source</span><b>Météo-France</b></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <span><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg>Carte</span>
+          <span class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Événements</span>
+          <span><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Alertes</span>
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Réglages</span>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="phases"><div class="w">
+  <div class="k2">Un verdict météo par phase</div>
+  <h2>Montage, exploitation, démontage : chaque phase a ses propres risques.</h2>
+  <p class="sub">Le vent qui ne gêne pas le public peut interdire le levage. 99EventWeather évalue chaque phase séparément, heure par heure, et vous dit s'il faut surveiller, préparer ou arrêter.</p>
+  <div class="glass phases">
+    <div><small>Montage · ven. 08h → sam. 12h</small><b>Rafales 38 km/h</b><span class="st ok">✓ Normal</span></div>
+    <div><small>Exploitation · sam. 14h → 23h</small><b>Rafales 52 km/h</b><span class="st pre">! Pré-alerte</span></div>
+    <div><small>Démontage · dim. 08h → 18h</small><b>Rafales 74 km/h</b><span class="st cr">⛔ Seuil critique</span></div>
+  </div>
+  <p class="note-ill">Exemple d'illustration.</p>
+  <div class="glass legal-note" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg><p><b>Mesure du vent sur site.</b> Dans le cadre de l'arrêté du 25 juillet 2022 fixant les règles de sécurité et les dispositions techniques applicables aux structures provisoires et démontables, les mesures de vent doivent être réalisées au moyen d'un anémomètre, avec un report sur site. 99EventWeather fournit des prévisions : l'application n'a pas vocation à se substituer à cette mesure in situ.</p></div>
+  <p class="aside-note">Les seuils de vent ne remplacent ni la notice du fabricant ni la <a href="https://99vectors.fr/" rel="noopener" title="99Vectors, bureau d'études structure">note de calcul pour structure événementielle</a>, qui fixe la vitesse de vent admissible de vos tentes, scènes et tribunes.</p>
+</div></section>
+
+<section id="fonctions"><div class="w">
+  <div class="k2">Fonctions</div>
+  <h2>Pensé pour la régie et la production.</h2>
+  <p class="sub">Tout ce qu'il faut pour décider vite, et en garder la trace.</p>
+  <div class="grid">
+    <article class="glass feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg></div><h3>Seuils de vent réglables</h3><p>Pré-alertes à 45, 50 et 60 km/h, seuil critique à 72 km/h par défaut. Tout est modifiable, par événement.</p></article>
+    <article class="glass feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 21V9l6-5 6 5v12M9 21v-6h6v6M3 21h18"/></svg></div><h3>Module nacelles</h3><p>Limite réglable selon le modèle de nacelle et sa notice constructeur. Vent extrapolé à la hauteur de travail (Eurocode 1), alerte rouge clignotante.</p></article>
+    <article class="glass feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg></div><h3>Carte animée</h3><p>Vent, rafales, température, pluie, nuages et vagues, heure par heure, sur fond IGN.</p></article>
+    <article class="glass feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Historique horodaté</h3><p>Chaque relevé est scellé (SHA-256) et chaîné au précédent. Export complet pour vos assureurs.</p></article>
+    <article class="glass feat"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>10 jours par phase</h3><p>Prévisions horaires, pictogrammes jour et nuit, probabilité de pluie, verdict pour chaque phase.</p></article>
+    <article class="glass feat"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>Sur le terrain</h3><p>Version téléphone, installable sur l'écran d'accueil. Les données restent sur votre appareil.</p></article>
+  </div>
+</div></section>
+
+<section id="alertes"><div class="w alerts">
+  <div>
+    <div class="k2">Alertes</div>
+    <h2>Les alertes météo de vos événements, sur Telegram et par email.</h2>
+    <p class="sub">Toute l'équipe reçoit la même information au même moment : le bulletin du matin, puis une alerte dès que le niveau d'une phase change ou que la limite des nacelles est atteinte.</p>
+    <div class="channels">
+      <div class="glass ch"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29A9EB"/><path d="M10.6 23.4l23.2-9c1.1-.4 2 .3 1.7 1.9l-4 18.7c-.3 1.3-1.1 1.6-2.2 1l-6-4.4-2.9 2.8c-.3.3-.6.6-1.3.6l.5-6.1 11.1-10c.5-.4-.1-.7-.8-.3l-13.7 8.6-5.9-1.8c-1.3-.4-1.3-1.3.3-1.9z" fill="#fff"/></svg><div><b>Telegram</b><span>Messages instantanés sur le téléphone de chaque membre de l'équipe, même en régie.</span></div></div>
+      <div class="glass ch"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2CC4AF"/><rect x="10" y="14" width="28" height="20" rx="3.5" fill="none" stroke="#04201C" stroke-width="2.6"/><path d="M11 16l13 10 13-10" fill="none" stroke="#04201C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Email</b><span>Bulletin quotidien à l'heure de votre choix et alertes de changement, pour toute une liste de diffusion.</span></div></div>
+    </div>
+    <p class="soon-note"><i></i>Prochainement · gratuit avec un compte</p>
+  </div>
+  <div class="msgs" aria-label="Exemples d'alertes">
+    <div class="msg tg"><div class="mh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29A9EB"/><path d="M10.6 23.4l23.2-9c1.1-.4 2 .3 1.7 1.9l-4 18.7c-.3 1.3-1.1 1.6-2.2 1l-6-4.4-2.9 2.8c-.3.3-.6.6-1.3.6l.5-6.1 11.1-10c.5-.4-.1-.7-.8-.3l-13.7 8.6-5.9-1.8c-1.3-.4-1.3-1.3.3-1.9z" fill="#fff"/></svg><b>99EventWeather</b><span>bot · 06:58</span></div>
+      <p><b>⛔ Festival Horizons · Démontage</b><br>Rafales de 74 km/h prévues dimanche à 13h. Seuil critique atteint.<br>Nacelles : limite atteinte de 11h à 15h.</p></div>
+    <div class="msg tg sm"><div class="mh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29A9EB"/><path d="M10.6 23.4l23.2-9c1.1-.4 2 .3 1.7 1.9l-4 18.7c-.3 1.3-1.1 1.6-2.2 1l-6-4.4-2.9 2.8c-.3.3-.6.6-1.3.6l.5-6.1 11.1-10c.5-.4-.1-.7-.8-.3l-13.7 8.6-5.9-1.8c-1.3-.4-1.3-1.3.3-1.9z" fill="#fff"/></svg><b>99EventWeather</b><span>bot · 18:12</span></div>
+      <p><b>! Exploitation · pré-alerte</b><br>Rafales 52 km/h samedi à 19h (+6 km/h depuis ce matin).</p></div>
+    <div class="msg em"><div class="mh"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2CC4AF"/><rect x="10" y="14" width="28" height="20" rx="3.5" fill="none" stroke="#04201C" stroke-width="2.6"/><path d="M11 16l13 10 13-10" fill="none" stroke="#04201C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>Bulletin du samedi 28 novembre</b><span>email · 08:00</span></div>
+      <p>Festival Horizons, Nantes · Montage <span class="st ok">✓ Normal</span> · Exploitation <span class="st pre">! Pré-alerte</span> · Démontage <span class="st cr">⛔ Critique</span></p></div>
+    <p class="note-ill">Exemples d'illustration.</p>
+  </div>
+</div></section>
+
+<section id="risque-meteo"><div class="w">
+  <div class="k2">Risque météo événementiel</div>
+  <h2>Anticiper, décider, prouver : la météo événementielle de bout en bout.</h2>
+  <p class="sub">Vent, orage, pluie, chaleur ou froid : le risque climatique d'un événement en extérieur se gère avant le jour J. 99EventWeather vous aide à le suivre, à fixer vos seuils de décision et à garder la trace de ce qui était prévu.</p>
+  <div class="grid risk">
+    <article class="glass feat"><h3>Anticiper le risque météo</h3><p>Prévisions horaires sur 10 jours pour chaque phase de l'événement : rafales, orages, pluie, neige, chaleur et froid ressentis. Vous voyez venir les intempéries dès le montage.</p></article>
+    <article class="glass feat"><h3>Décider d'un report ou d'une annulation</h3><p>L'annulation d'un événement pour cause de météo se décide mieux avec des seuils écrits à l'avance : pré-alerte, alerte, seuil critique. Les recommandations indiquent quand renforcer, préparer ou arrêter.</p></article>
+    <article class="glass feat"><h3>Documenter pour l'assurance</h3><p>Pour un dossier d'assurance événementielle, chaque relevé de prévision est horodaté et scellé. Vous montrez ce qui était prévu au moment où vous avez pris la décision.</p></article>
+  </div>
+  <div class="faq">
+    <h3 class="faq-t">Questions fréquentes sur la météo et les événements</h3>
+    <details class="glass"><summary>À partir de quelle vitesse de vent faut-il s'inquiéter pour un événement en extérieur ?</summary><p>Il n'existe pas de seuil unique. 99EventWeather propose par défaut des pré-alertes à 45, 50 et 60 km/h et un seuil critique à 72 km/h, tous réglables. Pour les nacelles, la limite dépend du modèle : certaines supportent davantage de vent que d'autres, la valeur à retenir est celle de la notice du constructeur. Pour les structures, les valeurs qui font foi sont celles de la notice du fabricant et de la <a href="https://99vectors.fr/" rel="noopener">note de calcul pour structure événementielle</a> de chaque tente, scène ou tribune.</p></details>
+    <details class="glass"><summary>L'application remplace-t-elle l'anémomètre sur site ?</summary><p>Non. Dans le cadre de l'arrêté du 25 juillet 2022 fixant les règles de sécurité et les dispositions techniques applicables aux structures provisoires et démontables, les mesures de vent doivent être réalisées au moyen d'un anémomètre, avec un report sur site. 99EventWeather fournit des prévisions pour anticiper et préparer les décisions ; l'application n'a pas vocation à se substituer à cette mesure in situ.</p></details>
+    <details class="glass"><summary>Comment décider d'annuler un événement pour cause de météo ?</summary><p>Fixez avant l'événement les seuils de vent, d'orage et de pluie qui déclenchent chaque mesure, désignez la personne qui décide, et suivez la prévision par phase. Consultez aussi la vigilance officielle de Météo-France. 99EventWeather aide à la décision, il ne la prend pas à votre place.</p></details>
+    <details class="glass"><summary>Une annulation pour cause de météo est-elle couverte par l'assurance événementielle ?</summary><p>Cela dépend entièrement de votre contrat : garanties souscrites, seuils, franchises et exclusions. Rapprochez-vous de votre assureur. Garder des relevés horodatés des prévisions et des décisions prises facilite la constitution du dossier.</p></details>
+    <details class="glass"><summary>Quelle est la différence entre risque météo et risque climatique pour un événement ?</summary><p>Le risque météo concerne les conditions des jours de l'événement : rafales, orage, fortes pluies. Le risque climatique désigne les tendances de fond, comme des épisodes de chaleur plus fréquents ou des orages plus violents, qui influencent les dates, les lieux et les dispositifs à prévoir.</p></details>
+    <details class="glass"><summary>Peut-on utiliser d'autres modèles météo, comme Google WeatherNext 3 ?</summary><p>Oui. En plus des modèles publics de Météo-France et de l'ECMWF, 99EventWeather peut utiliser la Google Weather API, qui s'appuie sur WeatherNext 3, le modèle de prévision météo de Google. Il suffit de saisir votre propre clé Google Maps Platform dans les réglages ; la facturation éventuelle au-delà du quota gratuit est celle de votre compte Google. D'autres fournisseurs pourront être ajoutés de la même manière.</p></details>
+    <details class="glass"><summary>D'où viennent les prévisions de 99EventWeather ?</summary><p>Des modèles publics de Météo-France (ARPEGE, AROME) pour les premiers jours, puis du modèle du Centre européen ECMWF jusqu'à 10 jours. Ce sont des prévisions, donc incertaines : elles ne remplacent ni la vigilance officielle ni l'observation sur site.</p></details>
+  </div>
+</div></section>
+
+<section id="donnees"><div class="w">
+  <div class="k2">Données</div>
+  <h2>Des sources officielles et ouvertes.</h2>
+  <p class="sub">Les prévisions viennent des modèles publics de Météo-France et du Centre européen ECMWF. Vous pouvez aussi brancher votre propre clé Google Weather API pour utiliser WeatherNext 3, le modèle de prévision de Google.</p>
+  <div class="glass" style="overflow-x:auto"><table class="data">
+    <thead><tr><th>Usage</th><th>Source</th><th>Licence</th></tr></thead>
+    <tbody>
+      <tr><td>Prévisions des premiers jours</td><td>Météo-France ARPEGE et AROME</td><td><span class="tag">Etalab 2.0</span></td></tr>
+      <tr><td>Prévisions jusqu'à 10 jours</td><td>ECMWF IFS 0,25°</td><td><span class="tag">CC BY 4.0</span></td></tr>
+      <tr><td>Vagues</td><td>Météo-France MFWAM</td><td><span class="tag">Etalab 2.0</span></td></tr>
+      <tr><td>Adresses et fonds de carte</td><td>IGN Géoplateforme</td><td><span class="tag">Etalab 2.0</span></td></tr>
+      <tr><td>Option : prévisions Google</td><td>Google Weather API (WeatherNext 3), avec votre clé</td><td><span class="tag opt">Conditions Google</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+
+
+<section id="services"><div class="w">
+  <div class="k2">Services complémentaires</div>
+  <h2>Aller plus loin, le temps d'un événement.</h2>
+  <p class="sub">L'application reste gratuite. Ces options s'ajoutent quand vous en avez besoin, événement par événement, sans abonnement.</p>
+  <div class="glass cmp-wrap"><table class="cmp">
+    <thead><tr><th></th><th><span class="pl">Gratuit</span><span class="pp">0 €</span></th><th class="hl"><span class="badge-soon">Bientôt disponible</span><span class="pl">Pass Événement</span><span class="pp">Tarif par événement, à venir</span></th></tr></thead>
+    <tbody><tr><td>Prévisions 10 jours par phase, seuils de vent, module nacelles</td><td><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Alertes Telegram et email, sans limite de destinataires</td><td><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Prévision immédiate au quart d'heure, radar de pluie, stations proches, vigilance officielle</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Alertes rapprochées le jour J (vérification toutes les 15 minutes)</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Rapport météo PDF horodaté de l'événement (assurance, retour d'expérience)</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Archivage serveur garanti des relevés</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr></tbody>
+    <tfoot><tr><td></td><td><a class="btn ghost sm" href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a></td><td class="hl"><span class="soon-btn">Du montage au démontage, sans abonnement</span></td></tr></tfoot>
+  </table></div>
+  <div class="glass offer expert">
+    <div><h3>Expertise terrain</h3><p class="for">Par les équipes du groupe, sur devis.</p></div>
+    <ul>
+      <li><a href="https://99vectors.fr/" rel="noopener">Note de calcul pour structure événementielle</a> : tenue au vent, lestage, ancrages</li>
+      <li><a href="https://99layers.com/" rel="noopener">Direction technique événementielle</a> : plans, sécurité, coordination</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="glass cta">
+    <h2>Libre, gratuit, open source.</h2>
+    <p class="sub" style="margin:0 auto 26px">Licence AGPL-3.0. Utilisez l'application en ligne ou téléchargez-la pour l'avoir avec vous.</p>
+    <div class="ctas"><a class="btn" href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a><a class="btn ghost" href="app/99EventWeather.html" download>⤓ Télécharger</a><a class="btn ghost" href="guide.html">Lire le guide</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div><h4>99EventWeather</h4><p>Outil d'aide à la décision fourni sans garantie. Les prévisions sont incertaines et ne remplacent ni les vigilances officielles de Météo-France, ni la note de calcul des structures, ni la mesure du vent par anémomètre avec report sur site prévue par l'arrêté du 25 juillet 2022 relatif aux structures provisoires et démontables.</p><p>Animation de fond : illustration, pas une prévision réelle.</p></div>
+  <div><h4>À propos</h4><p>Conçu par <a href="https://99layers.com/" rel="noopener" style="display:inline">99LAYERS</a>, direction technique événementielle.</p><p>Structures en extérieur : <a href="https://99vectors.fr/" rel="noopener" style="display:inline">note de calcul pour structure événementielle</a> avec 99Vectors.</p></div>
+  <div><h4>Ressources</h4><a href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a><a href="guide.html">Guide de mise en route</a><a href="https://github.com/Ivan99L/99eventweather-site" rel="noopener">Code source (AGPL-3.0)</a></div>
+</div></footer>
+
+<script>
+"use strict";
+/* ================= Fond animé : champ de vent, pluie et nuages, piloté par le défilement =================
+   Illustration générative (aucune donnée réelle). Le défilement fait avancer le « temps » et change de couche :
+   vent (haut de page) → pluie → orage avec éclairs → nuages (bas de page). */
+(() => {
+  const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const GW = 96, GH = 54;                       // résolution du champ coloré (agrandi avec lissage)
+  const field = document.createElement("canvas"); field.width = GW; field.height = GH;
+  const fctx = field.getContext("2d"), img = fctx.createImageData(GW, GH);
+  const trails = document.createElement("canvas"), tctx = trails.getContext("2d");
+  let W = 0, H = 0, dpr = 1, parts = [], t0 = performance.now(), scrollT = 0, smooth = 0;
+
+  // Bruit de valeur lissé (déterministe)
+  const P = new Uint8Array(512); { const p = [...Array(256).keys()]; let s = 7; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const fade = x => x * x * (3 - 2 * x), lerp = (a, b, x) => a + (b - a) * x;
+  const h2 = (x, y) => P[(P[x & 255] + y) & 511] / 255;
+  function noise(x, y){ const xi = Math.floor(x), yi = Math.floor(y), xf = fade(x - xi), yf = fade(y - yi);
+    return lerp(lerp(h2(xi, yi), h2(xi + 1, yi), xf), lerp(h2(xi, yi + 1), h2(xi + 1, yi + 1), xf), yf); }
+  const fbm = (x, y) => noise(x, y) * .6 + noise(x * 2.1 + 5, y * 2.1 + 3) * .28 + noise(x * 4.3 + 9, y * 4.3 + 1) * .12;
+
+  // Palettes (comme dans l'application) : vent, pluie (bleus), nuages (gris)
+  const PAL = {
+    wind:[[0,[98,113,183]],[.15,[57,161,210]],[.3,[75,191,142]],[.45,[165,209,106]],[.6,[240,208,64]],[.72,[243,156,52]],[.85,[224,80,60]],[1,[176,50,114]]],
+    rain:[[0,[10,20,30]],[.35,[18,52,96]],[.55,[34,92,170]],[.75,[66,140,224]],[.9,[150,200,250]],[1,[214,236,255]]],
+    storm:[[0,[8,8,18]],[.4,[26,22,52]],[.65,[52,44,104]],[.85,[98,84,170]],[1,[170,160,230]]],
+    cloud:[[0,[14,20,22]],[.45,[40,50,56]],[.7,[110,122,130]],[1,[220,228,234]]]
+  };
+  function pal(name, v){ const s = PAL[name]; v = Math.max(0, Math.min(1, v));
+    for (let i = 1; i < s.length; i++) if (v <= s[i][0]) { const [a, A] = s[i - 1], [b, B] = s[i], k = (v - a) / (b - a); return [lerp(A[0], B[0], k), lerp(A[1], B[1], k), lerp(A[2], B[2], k)]; }
+    return s[s.length - 1][1]; }
+
+  function resize(){
+    dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; trails.width = W; trails.height = H;
+    const n = Math.round(W * H / (reduce ? 4000 : 1400));
+    parts = Array.from({length:n}, () => ({x:Math.random() * W, y:Math.random() * H, a:Math.random() * 80}));
+  }
+  addEventListener("resize", resize); resize();
+  const onScroll = () => { const max = Math.max(1, document.documentElement.scrollHeight - innerHeight); scrollT = scrollY / max; };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // Vent dérivé du bruit (rotationnel : tourbillons crédibles), en pixels par image
+  function flow(x, y, t){
+    const s = 0.0016, e = 0.5, nx = x * s, ny = y * s;
+    const dx = fbm(nx + e * .01 + t * .05, ny) - fbm(nx - e * .01 + t * .05, ny);
+    const dy = fbm(nx + t * .05, ny + e * .01) - fbm(nx + t * .05, ny - e * .01);
+    return [dy * 120 + 1.3, -dx * 120 + .35];  // dérive générale d'ouest en est
+  }
+  const label = document.getElementById("hudTxt"), bar = document.getElementById("hudBar");
+  let lastLayer = "";
+  function frame(now){
+    smooth += (scrollT - smooth) * .08;                     // inertie du défilement
+    const t = (reduce ? 0 : (now - t0) / 1000 * .05) + smooth * 6;   // le défilement fait avancer le temps
+    // Mélange des couches selon la position dans la page
+    const p = smooth, bump = (c, r) => Math.max(0, 1 - Math.abs(p - c) / r);
+    const wW = Math.max(0, 1 - p / .38), wR = bump(.42, .22), wS = bump(.68, .2), wC = Math.max(0, (p - .76) / .24);
+    const sum = wW + wR + wS + wC || 1;
+    const d = img.data;
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+      const x = i / GW * 3.2, y = j / GH * 1.8;
+      const vw = fbm(x + t * .9, y + t * .25);
+      const vr = Math.pow(fbm(x * 1.4 - t * .7 + 20, y * 1.4 + t * .2), 1.6) * 1.35;
+      const vc = fbm(x * .9 + t * .5 + 40, y * .9 - t * .1);
+      const A = pal("wind", vw * 1.15 - .1), B = pal("rain", vr), S = pal("storm", vr * .9 + vc * .3), C = pal("cloud", vc * 1.2 - .1);
+      const o = (j * GW + i) * 4;
+      for (let c = 0; c < 3; c++) d[o + c] = (A[c] * wW + B[c] * wR + S[c] * wS + C[c] * wC) / sum;
+      d[o + 3] = 255;
+    }
+    fctx.putImageData(img, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.globalAlpha = 1; ctx.drawImage(field, 0, 0, W, H);
+    // Particules : traits de vent (haut), gouttes obliques (milieu), à peine visibles en bas
+    tctx.globalCompositeOperation = "destination-in"; tctx.fillStyle = "rgba(0,0,0,.9)"; tctx.fillRect(0, 0, W, H);
+    tctx.globalCompositeOperation = "source-over";
+    const rainy = (wR + wS) / sum, speedK = reduce ? 0 : 1;
+    tctx.strokeStyle = `rgba(255,255,255,${.55 + .2 * rainy})`; tctx.lineWidth = 1 + rainy * .3; tctx.beginPath();
+    for (const q of parts) {
+      let [u, v] = flow(q.x, q.y, t);
+      u = lerp(u, 3.5, rainy); v = lerp(v, 9, rainy);       // pluie : chute oblique
+      const nx = q.x + u * speedK, ny = q.y + v * speedK;
+      if (--q.a < 0 || nx < 0 || nx > W || ny < 0 || ny > H) { q.x = Math.random() * W; q.y = Math.random() * H; q.a = 40 + Math.random() * 60; continue; }
+      tctx.moveTo(q.x, q.y); tctx.lineTo(nx, ny); q.x = nx; q.y = ny;
+    }
+    tctx.stroke();
+    ctx.globalAlpha = .9 - .5 * (wC / sum); ctx.drawImage(trails, 0, 0); ctx.globalAlpha = 1;
+    // Éclairs : déclenchés au hasard pendant la phase d'orage (jamais si l'utilisateur limite les animations)
+    const storm = wS / sum;
+    if (!reduce && storm > .35 && !bolt && Math.random() < .012 * storm) bolt = makeBolt();
+    if (bolt) {
+      const k = bolt.life / bolt.max, flick = k > .55 || (k > .3 && k < .4) ? 1 : .35;
+      ctx.fillStyle = `rgba(190,200,255,${.22 * k * flick})`; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      for (const [lw, col, blur] of [[7, `rgba(150,160,255,${.35 * k})`, 24], [2.2, `rgba(255,255,255,${.95 * k * flick})`, 8]]) {
+        ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.shadowColor = "rgba(170,180,255,.9)"; ctx.shadowBlur = blur;
+        for (const path of bolt.paths) { ctx.beginPath(); path.forEach(([x, y], n) => n ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); }
+      }
+      ctx.restore();
+      if (--bolt.life <= 0) bolt = null;
+    }
+    // Légende
+    const layer = [["wind", wW], ["rain", wR], ["storm", wS], ["cloud", wC]].sort((a, b) => b[1] - a[1])[0][0];
+    if (layer !== lastLayer) { lastLayer = layer;
+      label.innerHTML = {wind:"<b>Vent</b> · 10 m · animation d'illustration", rain:"<b>Pluie</b> · cumul horaire · animation d'illustration", storm:"<b>Orage</b> · éclairs · animation d'illustration", cloud:"<b>Nuages</b> · couverture · animation d'illustration"}[layer];
+      bar.style.background = {wind:"linear-gradient(90deg,#6271b7,#39a1d2,#4bbf8e,#a5d16a,#f0d040,#f39c34,#e0503c,#b03272)", rain:"linear-gradient(90deg,#12345f,#225caa,#428ce0,#96c8fa,#d6ecff)", storm:"linear-gradient(90deg,#1a1634,#342c68,#6254aa,#aaa0e6,#fff)", cloud:"linear-gradient(90deg,#283238,#6e7a82,#dce4ea)"}[layer]; }
+    if (!reduce || Math.abs(scrollT - smooth) > .0005) requestAnimationFrame(frame); else idle = true;
+  }
+  let idle = false;
+  // Éclair : tracé en zigzag avec ramifications
+  function makeBolt(){
+    const x0 = W * (.45 + Math.random() * .5), paths = [], main = [[x0, -10]];
+    let x = x0, y = -10; const yEnd = H * (.55 + Math.random() * .35);
+    while (y < yEnd) { x += (Math.random() - .5) * 46; y += 18 + Math.random() * 26; main.push([x, y]);
+      if (Math.random() < .18) { const br = [[x, y]]; let bx = x, by = y; for (let n = 0; n < 4 + Math.random() * 5; n++) { bx += (Math.random() - .3) * 40; by += 14 + Math.random() * 20; br.push([bx, by]); } paths.push(br); } }
+    paths.unshift(main);
+    const max = 16 + Math.round(Math.random() * 10);
+    return {paths, life:max, max};
+  }
+  let bolt = null;
+  requestAnimationFrame(frame);
+  if (reduce) addEventListener("scroll", () => { if (idle) { idle = false; requestAnimationFrame(frame); } }, {passive:true});
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && idle) { idle = false; requestAnimationFrame(frame); } });
+})();
+
+/* ================= iPhone : démonstration d'un verdict par phase ================= */
+(() => {
+  const PH = [
+    {icon:"✓", bg:"#12B76A", title:"Conditions normales", sub:"Montage · aucun seuil franchi", gust:"38", rain:"0,2", storm:"Non", nac:false, nv:"29 / 35 km/h",
+     hours:[["8h","sun",31],["10h","sun",34],["12h","partly",38],["14h","partly",36],["16h","cloud",33],["18h","cloud",30]]},
+    {icon:"!", bg:"#F79009", title:"Pré-alerte vent", sub:"Exploitation · rafales ≥ 50 km/h à 19h", gust:"52", rain:"1,4", storm:"Non", nac:false, nv:"33 / 35 km/h",
+     hours:[["14h","cloud",41],["16h","rain",46],["18h","rain",50],["19h","rain",52],["21h","cloud",47],["23h","cloud",42]]},
+    {icon:"⛔", bg:"#F04438", title:"Seuil critique", sub:"Démontage · rafales 74 km/h à 13h", gust:"74", rain:"6,8", storm:"Oui", nac:true, nv:"74 / 35 km/h",
+     hours:[["8h","rain",48],["10h","storm",61],["12h","storm",70],["13h","storm",74],["15h","rain",66],["17h","cloud",55]]}
+  ];
+  const ICON = {
+    sun:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="#FDB022"/><g stroke="#FDB022" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></g></svg>',
+    partly:'<svg viewBox="0 0 32 32"><circle cx="12" cy="12" r="5" fill="#FDB022"/><path d="M11 26h13a5 5 0 0 0 .5-10 7 7 0 0 0-13.4-1.6A5.8 5.8 0 0 0 11 26z" fill="#D0D5DD"/></svg>',
+    cloud:'<svg viewBox="0 0 32 32"><path d="M9 25h15a6 6 0 0 0 .6-12 8 8 0 0 0-15.4-1.8A6.9 6.9 0 0 0 9 25z" fill="#B9C0CA"/></svg>',
+    rain:'<svg viewBox="0 0 32 32"><path d="M9 20h15a5.5 5.5 0 0 0 .5-11 7.5 7.5 0 0 0-14.4-1.7A6.4 6.4 0 0 0 9 20z" fill="#B9C0CA"/><g stroke="#2E90FA" stroke-width="2.2" stroke-linecap="round"><path d="M11 23l-1.5 4M17 23l-1.5 4M23 23l-1.5 4"/></g></svg>',
+    storm:'<svg viewBox="0 0 32 32"><path d="M9 20h15a5.5 5.5 0 0 0 .5-11 7.5 7.5 0 0 0-14.4-1.7A6.4 6.4 0 0 0 9 20z" fill="#8A94A6"/><path d="M17 17l-5 8h4l-2 6 7-9h-4l2-5z" fill="#FDB022"/></svg>'
+  };
+  const $ = id => document.getElementById(id);
+  let k = 0;
+  function show(i){
+    const p = PH[i];
+    $("knob").style.transform = `translateX(${i * 100}%)`;
+    $("vIcon").textContent = p.icon; $("vIcon").style.background = p.bg;
+    $("vTitle").textContent = p.title; $("vSub").textContent = p.sub;
+    $("mGust").textContent = p.gust; $("mRain").textContent = p.rain; $("mStorm").textContent = p.storm;
+    $("hours").innerHTML = p.hours.map(([h, c, g]) => `<div><span class="g">${h}</span>${ICON[c]}<b class="${g >= 72 ? "hot" : ""}">${g}</b></div>`).join("");
+    $("nac").style.display = p.nac ? "" : "none";
+    $("nacVal").textContent = p.nv; $("nacVal").style.color = p.nac ? "#D92D20" : "";
+  }
+  show(0);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => show(k = (k + 1) % PH.length), 3200);
+  document.querySelectorAll("#seg span").forEach((s, i) => s.addEventListener("click", () => show(k = i)));
+})();
+</script>
+</body>
+</html>
