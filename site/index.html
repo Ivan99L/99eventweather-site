@@ -57,6 +57,7 @@
   --ios:-apple-system,"SF Pro Text","SF Pro Display","Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--teal)}
@@ -238,6 +239,10 @@ h2{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.03em;line-height:1.12;m
 .offer.expert{margin-top:16px;flex-direction:row;align-items:center;gap:32px;flex-wrap:wrap}
 .offer.expert ul{margin:0;flex:1;min-width:260px}
 .offer.expert .price{margin:0}
+.cmp .m-only{display:none}
+@media (max-width:620px){.cmp .d-only{display:none}.cmp .m-only{display:table-row}.cmp .m-only td{text-align:center;padding:18px 12px 20px}
+  .cmp .m-only .soon-btn{display:block;margin-bottom:14px;font-size:.85rem}.cmp .m-only .btn{width:100%;justify-content:center;font-size:.95rem;padding:12px 16px}
+  .cmp th:first-child,.cmp td:first-child{width:52%}.cmp .hl{width:26%}}
 @media (max-width:920px){.cmp{table-layout:fixed}.cmp th:first-child,.cmp td:first-child{width:46%}.cmp th,.cmp td{padding:12px 8px;font-size:.84rem;word-break:normal;overflow-wrap:anywhere}.cmp .pl{font-size:.8rem;overflow-wrap:normal}.cmp .pp{font-size:.7rem}.cmp .badge-soon{font-size:.62rem;padding:2px 6px}.cmp .hl{width:29%}.cmp tfoot .btn{padding:7px 10px;font-size:.72rem;white-space:normal}.cmp-wrap{padding:0}.offer.expert{flex-direction:column;align-items:flex-start;gap:8px}}
 .data{width:100%;border-collapse:collapse;font-size:.94rem}
 .data th,.data td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
@@ -442,7 +447,8 @@ footer p{margin:0 0 8px}
   <div class="glass cmp-wrap"><table class="cmp">
     <thead><tr><th></th><th><span class="pl">Gratuit</span><span class="pp">0 €</span></th><th class="hl"><span class="badge-soon">Bientôt disponible</span><span class="pl">Pass Événement</span><span class="pp">Tarif par événement, à venir</span></th></tr></thead>
     <tbody><tr><td>Prévisions 10 jours par phase, seuils de vent, module nacelles</td><td><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Alertes Telegram et email : bulletin quotidien, changement de niveau, nacelles, sans limite de destinataires</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Prévision immédiate au quart d'heure, radar de pluie, stations proches, vigilance officielle</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Alertes rapprochées le jour J (vérification toutes les 15 minutes)</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Rapport météo PDF horodaté de l'événement (assurance, retour d'expérience)</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Archivage serveur garanti des relevés</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr></tbody>
-    <tfoot><tr><td></td><td><a class="btn ghost sm" href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a></td><td class="hl"><span class="soon-btn">Du montage au démontage, sans abonnement</span></td></tr></tfoot>
+    <tfoot><tr class="d-only"><td></td><td><a class="btn ghost sm" href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a></td><td class="hl"><span class="soon-btn">Du montage au démontage, sans abonnement</span></td></tr>
+      <tr class="m-only"><td colspan="3"><span class="soon-btn">Pass Événement : du montage au démontage, sans abonnement.</span><a class="btn ghost sm" href="app/" target="_blank" rel="noopener">Ouvrir l'application gratuite ↗</a></td></tr></tfoot>
   </table></div>
   <div class="glass offer expert">
     <div><h3>Expertise terrain</h3><p class="for">Par les équipes du groupe, sur devis.</p></div>

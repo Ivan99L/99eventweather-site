@@ -117,6 +117,7 @@ configs:
         --ios:-apple-system,"SF Pro Text","SF Pro Display","Inter",system-ui,sans-serif;
       }
       *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       html{scroll-behavior:smooth;background:var(--bg)}
       body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
       a{color:var(--teal)}
@@ -298,6 +299,10 @@ configs:
       .offer.expert{margin-top:16px;flex-direction:row;align-items:center;gap:32px;flex-wrap:wrap}
       .offer.expert ul{margin:0;flex:1;min-width:260px}
       .offer.expert .price{margin:0}
+      .cmp .m-only{display:none}
+      @media (max-width:620px){.cmp .d-only{display:none}.cmp .m-only{display:table-row}.cmp .m-only td{text-align:center;padding:18px 12px 20px}
+        .cmp .m-only .soon-btn{display:block;margin-bottom:14px;font-size:.85rem}.cmp .m-only .btn{width:100%;justify-content:center;font-size:.95rem;padding:12px 16px}
+        .cmp th:first-child,.cmp td:first-child{width:52%}.cmp .hl{width:26%}}
       @media (max-width:920px){.cmp{table-layout:fixed}.cmp th:first-child,.cmp td:first-child{width:46%}.cmp th,.cmp td{padding:12px 8px;font-size:.84rem;word-break:normal;overflow-wrap:anywhere}.cmp .pl{font-size:.8rem;overflow-wrap:normal}.cmp .pp{font-size:.7rem}.cmp .badge-soon{font-size:.62rem;padding:2px 6px}.cmp .hl{width:29%}.cmp tfoot .btn{padding:7px 10px;font-size:.72rem;white-space:normal}.cmp-wrap{padding:0}.offer.expert{flex-direction:column;align-items:flex-start;gap:8px}}
       .data{width:100%;border-collapse:collapse;font-size:.94rem}
       .data th,.data td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
@@ -502,7 +507,8 @@ configs:
         <div class="glass cmp-wrap"><table class="cmp">
           <thead><tr><th></th><th><span class="pl">Gratuit</span><span class="pp">0 €</span></th><th class="hl"><span class="badge-soon">Bientôt disponible</span><span class="pl">Pass Événement</span><span class="pp">Tarif par événement, à venir</span></th></tr></thead>
           <tbody><tr><td>Prévisions 10 jours par phase, seuils de vent, module nacelles</td><td><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Alertes Telegram et email : bulletin quotidien, changement de niveau, nacelles, sans limite de destinataires</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Prévision immédiate au quart d'heure, radar de pluie, stations proches, vigilance officielle</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Alertes rapprochées le jour J (vérification toutes les 15 minutes)</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Rapport météo PDF horodaté de l'événement (assurance, retour d'expérience)</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><td>Archivage serveur garanti des relevés</td><td><span class="no" aria-label="non inclus">–</span></td><td class="hl"><svg viewBox="0 0 24 24" class="ck" aria-label="inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr></tbody>
-          <tfoot><tr><td></td><td><a class="btn ghost sm" href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a></td><td class="hl"><span class="soon-btn">Du montage au démontage, sans abonnement</span></td></tr></tfoot>
+          <tfoot><tr class="d-only"><td></td><td><a class="btn ghost sm" href="app/" target="_blank" rel="noopener">Ouvrir l'application ↗</a></td><td class="hl"><span class="soon-btn">Du montage au démontage, sans abonnement</span></td></tr>
+            <tr class="m-only"><td colspan="3"><span class="soon-btn">Pass Événement : du montage au démontage, sans abonnement.</span><a class="btn ghost sm" href="app/" target="_blank" rel="noopener">Ouvrir l'application gratuite ↗</a></td></tr></tfoot>
         </table></div>
         <div class="glass offer expert">
           <div><h3>Expertise terrain</h3><p class="for">Par les équipes du groupe, sur devis.</p></div>
@@ -2255,6 +2261,79 @@ configs:
       button.ghost.danger:hover{background:var(--err-bg);border-color:var(--err)}
       :root[data-theme="dark"] a.chip.chip[aria-pressed="true"]{color:var(--on-steel)}
 
+      /* ===================== Téléphone : présentation « application » ===================== */
+      .mtabs,.m-ev,.m-only,.a-qlayers{display:none}
+      .m-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .m-head h1{margin:0}
+      .m-list{display:grid;gap:10px;margin-top:14px}
+      .m-item{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);color:var(--ink)!important;text-decoration:none!important;box-shadow:var(--shadow)}
+      .m-item b{font-size:1.02rem}
+      .m-item.edge-critique{border-left-color:var(--st-crit)}.m-item.edge-alerte{border-left-color:var(--st-alerte)}.m-item.edge-pre-alerte{border-left-color:var(--st-pre)}.m-item.edge-ok{border-left-color:var(--st-ok)}
+      .m-item .evbadges{display:flex;gap:6px;flex-wrap:wrap}
+      .m-rec{font-size:.86rem;color:var(--muted)}
+      .m-empty{color:var(--muted);padding:20px 2px}
+      .m-pass{margin-top:16px}
+      @media (max-width:900px){
+        header.top{display:none!important}
+        body{padding-left:0!important;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+        .mtabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:2000;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+        .mtabs a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;font-size:.7rem;font-weight:500;padding:3px 0}
+        .mtabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+        .mtabs a[aria-current]{color:var(--steel)}
+        .m-only{display:flex}
+        .m-setlinks{gap:8px;flex-wrap:wrap;margin:0 0 14px}
+        /* Carte plein écran au-dessus des onglets */
+        .atlas{bottom:calc(62px + env(safe-area-inset-bottom))!important}
+        .a-menu a:not(#aLayersBtn){display:none!important}
+        .a-layerinfo>b{display:none}
+        .a-qlayers{display:flex;position:absolute;left:8px;right:8px;bottom:calc(var(--tl,140px) + 16px);z-index:800;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+        .a-qlayers::-webkit-scrollbar{display:none}
+        .a-qlayers .a-q{flex:none;width:auto;padding:8px 14px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.84rem;font-weight:600}
+        .a-qlayers .a-q::after{display:none}
+        .a-qlayers .a-q[aria-pressed="true"]{background:var(--steel)!important;color:var(--on-steel)!important;border-color:var(--steel)}
+        :root[data-theme="dark"] .m-seg button[aria-selected="true"]{background:color-mix(in srgb,var(--ink) 18%,var(--panel))!important}
+        .atlas:has(.a-card:not([hidden])) .a-qlayers{display:none}
+        .a-layers.open{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;max-height:65%;border-radius:22px 22px 0 0;padding:16px 18px 20px;z-index:1500;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+        .a-layers.open::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:-6px auto 10px}
+        .a-layers .a-layer,.a-layers .a-h,.a-layers .a-h+*+hr{display:none}
+        .a-layers .a-q{display:none}
+        /* Fiche événement */
+        .m-ev{display:block;order:-4!important;padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+        .page{padding-top:calc(16px + env(safe-area-inset-top))}
+        .d-id,.stage>.verdict,.res>.nacelle{display:none!important}
+        .m-nav{display:flex;justify-content:space-between;margin:2px 0 8px;font-size:1rem}
+        .m-nav a{color:var(--steel)!important;text-decoration:none}
+        .m-title{font-size:2.1rem;letter-spacing:-.035em;line-height:1.08;margin:6px 0 4px}
+        .m-sub{color:var(--muted);margin:0 0 16px}
+        .m-seg{display:grid;grid-template-columns:repeat(3,1fr);background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:12px;padding:3px;margin-bottom:14px}
+        .m-seg button{background:none!important;border:0!important;color:var(--ink)!important;padding:8px 2px;border-radius:9px;font-weight:600;font-size:.88rem;box-shadow:none!important;justify-content:center}
+        .m-seg button[aria-selected="true"]{background:var(--panel)!important;box-shadow:0 1px 4px rgba(0,0,0,.18)!important}
+        .m-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+        .m-vh{display:flex;gap:14px;align-items:center}
+        .m-vh b{display:block;font-size:1.18rem;letter-spacing:-.01em}.m-vh span{color:var(--muted);font-size:.92rem}
+        .m-dot{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.15rem;font-weight:800}
+        .md-critique{background:var(--st-crit)}.md-alerte{background:var(--st-alerte)}.md-pre-alerte{background:var(--st-pre);color:#3A2A00}.md-ok{background:var(--st-ok)}
+        .m-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+        .m-tiles>div{background:var(--bg);border-radius:12px;padding:10px 12px}
+        .m-tiles span{display:block;color:var(--muted);font-size:.78rem}
+        .m-tiles b{font-size:1.3rem;letter-spacing:-.01em}.m-tiles small{font-size:.72rem;color:var(--muted);font-weight:500}
+        .m-hours{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;padding:14px 6px}
+        .m-hours span{display:block;color:var(--muted);font-size:.78rem}
+        .m-hours .wxs{display:block;width:30px;height:30px;margin:4px auto}
+        .m-hours b{display:block;font-size:1rem}
+        .sevt-critique{color:var(--st-crit)}.sevt-alerte{color:var(--st-alerte)}.sevt-pre-alerte{color:#B88700}
+        :root[data-theme="dark"] .sevt-pre-alerte{color:var(--st-pre)}
+        .m-pill{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;font-weight:600;margin-bottom:12px;font-size:.92rem}
+        .m-pill i{width:10px;height:10px;border-radius:50%;flex:none;background:currentColor}
+        .m-pill.crit{background:color-mix(in srgb,var(--st-crit) 13%,transparent);color:var(--st-crit)}
+        .m-pill.ok{background:color-mix(in srgb,var(--st-ok) 13%,transparent);color:var(--st-ok)}
+        .m-rows{padding:4px 16px}
+        .m-rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+        .m-rows>div:last-child{border-bottom:0}
+        .m-rows span{color:var(--muted)}.m-rows b{text-align:right}
+        .m-h2{font-size:1.2rem;margin:22px 0 2px}
+      }
+
       </style>
       </head>
       <body>
@@ -2288,6 +2367,12 @@ configs:
         <div class="sb-foot"><span class="ver">bêta 0.3 · fichier unique</span><button type="button" class="theme-btn" id="themeBtn"></button></div>
       </header>
       <div id="app"></div>
+      <nav class="mtabs" aria-label="Navigation principale">
+        <a href="#/" data-mt="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg><span>Carte</span></a>
+        <a href="#/events" data-mt="events"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Événements</span></a>
+        <a href="#/alerts" data-mt="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Alertes</span></a>
+        <a href="#/settings" data-mt="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><span>Réglages</span></a>
+      </nav>
       <footer class="foot">
         <p><strong>Avertissement :</strong> Outil d'aide à la décision fourni à titre informatif. Les prévisions météorologiques sont par nature incertaines et peuvent être erronées ou indisponibles. Elles ne remplacent ni les avis et vigilances officiels (Météo-France), ni l'observation sur site, ni le jugement de l'organisateur. Les décisions de sécurité relèvent exclusivement de l'organisateur et des personnes responsables de l'événement. <a href="#/legal">Texte complet</a></p>
         <p id="srcLine"></p>
@@ -3124,6 +3209,7 @@ configs:
             <p id="aStatus" class="note"></p>
           </aside>
           <div id="aLegend" class="a-panel a-legend"></div>
+          <div class="a-qlayers" role="toolbar" aria-label="Couche affichée">$${Object.entries(MAP_LAYERS).map(([k, L]) => `<button class="a-layer a-q" data-layer="$${k}" aria-pressed="$${ui.layer === k}">$${L.label}</button>`).join("")}</div>
           <div class="a-panel a-time">
             <div class="a-trow"><button id="aPlay" class="a-round" aria-label="Lecture"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></button><button id="aPrev" class="a-icon" aria-label="Heure précédente">‹</button><button id="aNext" class="a-icon" aria-label="Heure suivante">›</button>
               <b id="aTime"></b><span class="note">heure locale</span><span class="sp"></span><span id="aHorizon" class="note"></span><button id="aNow" class="a-chip">Maintenant</button></div>
@@ -3244,12 +3330,13 @@ configs:
         // Panneau de couches
         app.querySelectorAll(".a-layer").forEach(b => b.onclick = async () => {
           ui.layer = b.dataset.layer; saveUi(); atlas.layer = ui.layer;
-          app.querySelectorAll(".a-layer").forEach(x => x.setAttribute("aria-pressed", x === b)); legend();
+          app.querySelectorAll(".a-layer").forEach(x => x.setAttribute("aria-pressed", x.dataset.layer === b.dataset.layer)); legend();
           if (ui.layer === "wave" && !atlas.wave) { status.textContent = "Chargement des vagues (MFWAM)…"; try { const w = await fetchField(ui.model, true); if (!atlas) return; atlas.wave = w; status.textContent = ""; } catch(x) { status.textContent = x.message; } }
           if (!atlas) return;
           atlas.redraw(); showTime(); loadDetail();
         });
-        document.getElementById("aLayersBtn").onclick = ev => { ev.preventDefault(); document.getElementById("aLayers").classList.toggle("open"); };
+        document.getElementById("aLayersBtn").onclick = ev => { ev.preventDefault(); ev.stopPropagation(); document.getElementById("aLayers").classList.toggle("open"); };
+        document.getElementById("map").addEventListener("pointerdown", () => document.getElementById("aLayers").classList.remove("open"));
         document.getElementById("aParts").onchange = ev => { ui.particles = atlas.particlesOn = ev.target.checked; saveUi(); atlas.startParts(); };
         document.getElementById("aInt").oninput = ev => { ui.intensity = atlas.intensity = +ev.target.value; saveUi(); atlas.startParts(); };
         document.getElementById("aModel").onchange = ev => { ui.model = ev.target.value; saveUi(); legend(); atlas.detail = null; loadDetail(); if (sel) sel.series = null; loadFields().then(() => sel && sel.kind === "point" && loadSeries()); };
@@ -3406,6 +3493,85 @@ configs:
           <div><span>Pluie cumulée</span><b>$${num(v.rainTotal, "mm", 1)}</b><small>max $${pv("rain", "mm/h", 1)}</small></div></div>`;
       }
 
+      /* ---------- Téléphone : présentation « application » (onglets, fiche par phase) ---------- */
+      const SHORT = {wind:"rafales", storm:"orage", rain:"pluie", snow:"neige", heat:"chaleur ressentie", cold:"froid ressenti", uv:"indice UV", visibility:"visibilité"};
+      const cityOf = e => { const m = /\b\d{5}\s+([^()]+?)\s*(\(|$$)/.exec(e.formatted || ""); return (m ? m[1] : (e.address || "")).trim(); };
+      function dateRange(d){
+        const p = x => x.toLocaleDateString("fr-FR", {timeZone:TZ, day:"numeric", month:"long"}).split(" "), [da, ma] = p(d.montage), [db, mb] = p(d.demontage);
+        return ma === mb ? (da === db ? `$${da} $${ma}` : `$${da} → $${db} $${mb}`) : `$${da} $${ma} → $${db} $${mb}`;
+      }
+      const fmtV = (k, v) => v === null || v === undefined ? "–" : CBK[k].unit === "km/h" || CBK[k].unit === "%" ? String(Math.round(v)) : String(Math.round(v * 10) / 10).replace(".", ",");
+      function phaseSummary(view, ph){
+        const hs = view.hours.filter(h => h.phase === ph);
+        if (!hs.length) return null;
+        const sev = worst(hs.flatMap(h => Object.entries(h.eval).filter(([k]) => !SEPARATE.has(k)).map(([, x]) => x.severity)));
+        const key = sev === "ok" ? "wind" : (CRITERIA.find(c => !SEPARATE.has(c.key) && hs.some(h => h.eval[c.key].severity === sev)) || CBK.wind).key;
+        const below = CBK[key].dir === "below";
+        let peak = null;
+        for (const h of hs) { const v = h.eval[key].value; if (v === null || v === undefined) continue; if (!peak || (below ? v < peak.value : v > peak.value)) peak = {value:v, time:h.time}; }
+        const mx = k => hs.reduce((m, h) => { const v = h.eval[k].value; return v === null || v === undefined ? m : m === null ? v : Math.max(m, v); }, null);
+        return {hs, sev, key, peak, gust:mx("wind"), storm:mx("storm"), rain:Math.round(hs.reduce((s, h) => s + (h.precip_mm || 0), 0) * 10) / 10, win:view.windows.filter(w => w.phase === ph)};
+      }
+      function hourPicks(s){
+        const n = s.hs.length, k = Math.min(6, n), idx = new Set(Array.from({length:k}, (_, i) => Math.round(i * (n - 1) / Math.max(k - 1, 1))));
+        if (s.peak) { const pi = s.hs.findIndex(h => +h.time === +s.peak.time); if (pi >= 0 && !idx.has(pi)) { let best = null; for (const i of idx) if (best === null || Math.abs(i - pi) < Math.abs(best - pi)) best = i; idx.delete(best); idx.add(pi); } }
+        return [...idx].sort((a, b) => a - b).map(i => s.hs[i]);
+      }
+      function mobileEvent(e, d, th, view, snap){
+        const phs = ["montage", "exploitation", "demontage"], sums = view ? Object.fromEntries(phs.map(p => [p, phaseSummary(view, p)])) : {}, now = Date.now();
+        let cur = phs.find(p => sums[p] && now >= +sums[p].hs[0].time && now <= +sums[p].hs[sums[p].hs.length - 1].time);
+        if (!cur) cur = phs.filter(p => sums[p]).sort((a, b) => SEV_ORDER[sums[b].sev] - SEV_ORDER[sums[a].sev])[0] || "montage";
+        const TITLE = {ok:"Aucun seuil franchi", "pre-alerte":"Pré-alerte", alerte:"Alerte", critique:"Seuil critique"};
+        const pane = p => {
+          const s = sums[p];
+          if (!s) return `<div class="m-pane" data-ph="$${p}" $${p === cur ? "" : "hidden"}><p class="m-empty">Pas de prévision pour cette phase : hors de l'horizon de 10 jours, ou phase terminée.</p></div>`;
+          const c = CBK[s.key], line = s.sev === "ok" ? `$${PHASE_LABEL[p]} · rafales max $${fmtV("wind", s.gust)} km/h` :
+            `$${PHASE_LABEL[p]} · $${SHORT[s.key]} $${fmtV(s.key, s.peak && s.peak.value)}$${c.unit ? " " + c.unit : ""}$${s.peak ? ` $${fday(s.peak.time) !== fday(s.hs[0].time) || p === "exploitation" ? fday(s.peak.time) + " " : ""}à $${fhour(s.peak.time)}` : ""}`;
+          const nac = th.nacelle;
+          const pill = !nac.enabled ? "" : s.win.length ? `<div class="m-pill crit"><i></i>Nacelles : limite atteinte $${fday(s.win[0].start)} $${fhour(s.win[0].start)}</div>`
+            : `<div class="m-pill ok"><i></i>Nacelles utilisables (limite $${nac.levels.map(g).join(" / ")} km/h à $${g(nac.height)} m)</div>`;
+          return `<div class="m-pane" data-ph="$${p}" $${p === cur ? "" : "hidden"}>
+            <div class="m-card m-verdict"><div class="m-vh"><span class="m-dot md-$${s.sev}" aria-hidden="true">$${SEV_ICON[s.sev]}</span><div><b>$${TITLE[s.sev]}</b><span>$${esc(line)}</span></div></div>
+              <div class="m-tiles"><div><span>Rafales max</span><b>$${fmtV("wind", s.gust)} <small>km/h</small></b></div><div><span>Pluie</span><b>$${fmtV("rain", s.rain)} <small>mm</small></b></div>
+                <div><span>Orage</span><b>$${s.storm === null ? "–" : view.openData ? (s.storm >= 50 ? "Oui" : "Non") : `$${Math.round(s.storm)} <small>%</small>`}</b></div></div></div>
+            <div class="m-card m-hours">$${hourPicks(s).map(h => `<div><span>$${fhour(h.time)}</span>$${hourIcon(h, e.lat, e.lon)}<b class="sevt-$${h.eval.wind.severity}">$${fmtV("wind", h.eval.wind.value)}</b></div>`).join("")}</div>
+            $${pill}</div>`;
+        };
+        const rows = [["Vent · seuils", `$${th.wind.levels.map(g).join(" · ")} km/h`], ["Nacelles", th.nacelle.enabled ? `$${th.nacelle.levels.map(g).join(" · ")} km/h à $${g(th.nacelle.height)} m` : "désactivé"],
+          ["Pluie · seuils", `$${th.rain.levels.map(x => String(g(x)).replace(".", ",")).join(" · ")} mm/h`], ["Orage · seuils", `$${th.storm.levels.map(g).join(" · ")} %`]];
+        if (snap) rows.push(["Prévision reçue", fdt(new Date(snap.at))]);
+        return `<section class="m-ev" aria-label="Synthèse">
+          <div class="m-nav"><a href="#/events">‹ Événements</a><a href="#/edit/$${e.id}">Modifier</a></div>
+          <h1 class="m-title">$${esc(e.name)}</h1><p class="m-sub">$${esc(cityOf(e))} · $${dateRange(d)}</p>
+          $${view ? `<div class="m-seg" role="tablist">$${phs.map(p => `<button type="button" role="tab" data-seg="$${p}" aria-selected="$${p === cur}">$${PHASE_LABEL[p]}</button>`).join("")}</div>$${phs.map(pane).join("")}` : ""}
+          <div class="m-card m-rows">$${rows.map(([a, b]) => `<div><span>$${a}</span><b>$${b}</b></div>`).join("")}</div>
+          <h2 class="m-h2">Détails</h2></section>`;
+      }
+      function bindSeg(){
+        app.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => {
+          app.querySelectorAll("[data-seg]").forEach(x => x.setAttribute("aria-selected", x === b));
+          app.querySelectorAll(".m-pane").forEach(p => p.hidden = p.dataset.ph !== b.dataset.seg);
+        });
+      }
+      function evItems(){ return state.events.map(e => ({e, d:evDates(e), v:eventView(e)})).sort((a, b) => a.d.montage - b.d.montage); }
+      function viewEvents(){
+        const items = evItems();
+        page(`<div class="m-head"><h1>Événements</h1><a class="btn small" href="#/new">＋ Nouveau</a></div>
+          $${items.length ? `<div class="m-list">$${items.map(({e, d, v}) => `<a class="m-item edge-$${levelOf(v)}" href="#/ev/$${e.id}"><b>$${esc(e.name)}</b><span class="note">$${esc(cityOf(e))} · $${dateRange(d)}</span>
+            <span class="evbadges">$${v ? badge(v.overall) : '<span class="note">Prévision à récupérer</span>'}$${v && v.windows.length ? '<span class="badge sev-critique">⛔ Nacelles</span>' : ""}</span></a>`).join("")}</div>`
+            : `<p class="m-empty">Aucun événement pour l'instant. Créez le premier avec « Nouveau ».</p>`}`);
+      }
+      function viewAlerts(){
+        const items = evItems().filter(({v}) => v && (v.overall !== "ok" || v.windows.length));
+        page(`<div class="m-head"><h1>Alertes</h1></div>
+          <p class="note">Niveaux calculés sur la dernière prévision enregistrée dans ce navigateur. Ouvrez un événement pour l'actualiser.</p>
+          $${items.length ? `<div class="m-list">$${items.map(({e, v}) => `<a class="m-item edge-$${levelOf(v)}" href="#/ev/$${e.id}"><b>$${esc(e.name)}</b>
+            $${v.recs.slice(0, 3).map(r => `<span class="m-rec">$${badge(r.severity)} $${esc(r.headline)}</span>`).join("")}
+            $${v.windows.length ? `<span class="m-rec"><span class="badge sev-critique">⛔ Nacelles</span> limite atteinte dès $${fday(v.windows[0].start)} $${fhour(v.windows[0].start)}</span>` : ""}</a>`).join("")}</div>`
+            : '<p class="m-empty">Aucun seuil franchi sur vos événements.</p>'}
+          <div class="card m-pass"><b>Alertes Telegram et email</b><p class="note">Recevoir ces alertes automatiquement, même application fermée : bientôt disponible avec le Pass Événement.</p></div>`);
+      }
+
       function deleteEvent(e){
         if (!confirm(`Supprimer « $${e.name} » ?\n\nSes relevés et son journal horodaté seront effacés de ce navigateur. Si vous en avez besoin comme preuve, exportez d'abord une sauvegarde (Réglages).`)) return;
         state.events = state.events.filter(x => x.id !== e.id); delete state.snaps[e.id]; if (state.journal) delete state.journal[e.id];
@@ -3424,10 +3590,10 @@ configs:
         if (view) view.openData = snap.kind === "open";
         const shown = view ? (all ? view.hours : (view.hours.filter(h => h.phase).length ? view.hours.filter(h => h.phase) : view.hours)) : [];
         const aside = `<aside aria-label="Événement et réglages">
-          <p><a href="#/">← Carte des événements</a></p>
-          <h1 class="title">$${esc(e.name)}</h1><p class="note">$${esc(e.formatted)}</p>
+          <div class="d-id"><p><a href="#/">← Carte des événements</a></p>
+          <h1 class="title">$${esc(e.name)}</h1></div><p class="note">$${esc(e.formatted)}</p>
           <div class="actions ev-acts"><a class="btn ghost small" href="#/edit/$${e.id}">Modifier</a><button type="button" class="ghost small danger" id="bDel">Supprimer</button></div>
-          <div class="phase-list"><div class="ph-montage"><span>Montage</span><b>$${fday(d.montage)} $${fhour(d.montage)}</b></div>
+          <div class="phase-list d-id"><div class="ph-montage"><span>Montage</span><b>$${fday(d.montage)} $${fhour(d.montage)}</b></div>
             <div class="ph-exploitation"><span>Exploitation</span><b>$${fday(d.start)} $${fhour(d.start)} → $${fday(d.end)} $${fhour(d.end)}</b></div>
             <div class="ph-montage"><span>Fin du démontage</span><b>$${fday(d.demontage)} $${fhour(d.demontage)}</b></div></div>
           <details class="box" $${view && view.windows.length ? "" : ""}><summary>Réglages nacelles · $${nac.enabled ? `$${nac.levels.map(g).join(" / ")} km/h à $${g(nac.height)} m` : "désactivé"}</summary>
@@ -3464,7 +3630,8 @@ configs:
               return `<div class="meter"><div class="t"><span>$${c.label}</span><b>$${p.meter.pct} %</b></div><div class="b"><i class="fill-$${p.peak.severity}" style="width:$${p.meter.width.toFixed(1)}%"></i>$${p.meter.ticks.map(t => `<u style="left:$${t.toFixed(1)}%"></u>`).join("")}</div><div class="note">pic $${g(p.peak.value)} $${c.unit} · seuil critique $${g(p.meter.critical)} $${c.unit}</div></div>`; }).join("")}
               <p class="note">Ressenti min / max : $${num(pk.cold.peak ? pk.cold.peak.value : null, "°C")} / $${num(pk.heat.peak ? pk.heat.peak.value : null, "°C")} · Visibilité min : $${num(pk.visibility.peak ? pk.visibility.peak.value : null, "km", 1)} · Neige max : $${num(pk.snow.peak ? pk.snow.peak.value : null, "mm/h", 1)}</p></details>`;
         }
-        app.innerHTML = `<main class="layout">$${aside}$${stage}</section>$${res}</aside></main>$${view ? printReport(e, d, th, view, snap) : ""}`;
+        app.innerHTML = `<main class="layout">$${mobileEvent(e, d, th, view, snap)}$${aside}$${stage}</section>$${res}</aside></main>$${view ? printReport(e, d, th, view, snap) : ""}`;
+        bindSeg();
         const showTab = k => { evTab = k; app.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === k)); app.querySelectorAll("[data-pane]").forEach(p => p.classList.toggle("hidden", p.dataset.pane !== k)); };
         app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
         if (view) showTab(evTab);
@@ -3563,7 +3730,7 @@ configs:
       function downloadJson(obj, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], {type:"application/json"})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
       function viewSettings(){
         const th = mergeThresholds(state.settings.thresholds);
-        page(`<h1>Réglages</h1><p id="saved" class="msg ok hidden">Réglages enregistrés.</p><p id="serr" class="msg err hidden"></p>
+        page(`<h1>Réglages</h1><div class="m-only m-setlinks"><button type="button" class="ghost small" id="themeBtnM"></button><a class="btn ghost small" href="#/legal">Avertissement</a></div><p id="saved" class="msg ok hidden">Réglages enregistrés.</p><p id="serr" class="msg err hidden"></p>
           <form id="sf" class="card">
             <h2>Source des prévisions</h2>
             <div class="radios">
@@ -3610,6 +3777,7 @@ configs:
         document.getElementById("wipe").onclick = () => { if (confirm("Effacer tous les événements, relevés et réglages enregistrés dans ce navigateur ?")) { localStorage.removeItem(STORE_KEY); location.reload(); } };
         f.onsubmit = ev => { ev.preventDefault(); try { state.settings.thresholds = readThresholds(f); state.settings.apiKey = f.elements.key.value.trim(); state.settings.source = f.elements.src.value; if (state.settings.source === "google" && !state.settings.apiKey) throw new Error("La source Google nécessite une clé."); state.settings.omKey = f.elements.omkey.value.trim(); state.settings.omBase = f.elements.ombase.value.trim(); if (state.settings.omBase && !/^https?:\/\//.test(state.settings.omBase)) throw new Error("L'adresse du serveur Open-Meteo doit commencer par https://"); save(); chrome(); document.getElementById("saved").classList.remove("hidden"); document.getElementById("serr").classList.add("hidden"); }
           catch(x) { const s = document.getElementById("serr"); s.textContent = x.message; s.classList.remove("hidden"); } };
+        chrome();
       }
       function viewLegal(){ page(`<section class="card"><h1>Avertissement et limitation de responsabilité</h1>$${LEGAL.map(([t, x]) => `<h2>$${t}</h2><p>$${x}</p>`).join("")}</section>`); }
       function viewAccept(){
@@ -3626,10 +3794,13 @@ configs:
         const cur = (location.hash.replace(/^#\/?/, "").split("/")[0]) || "home";
         document.querySelectorAll("header.top nav a").forEach(x => x.toggleAttribute("aria-current", x.dataset.nav === (["settings", "legal"].includes(cur) ? cur : cur === "new" ? "" : "home")));
         document.querySelectorAll("header.top nav a[aria-current]").forEach(x => x.setAttribute("aria-current", "page"));
+        const mt = {"": "home", home:"home", ev:"events", events:"events", new:"events", edit:"events", alerts:"alerts", settings:"settings", legal:"settings"}[cur] || "home";
+        document.querySelectorAll(".mtabs a").forEach(x => x.toggleAttribute("aria-current", x.dataset.mt === mt));
         const src = fcSource();
         document.getElementById("sbSrc").innerHTML = `<b><i class="dot" style="background:$${src === "demo" ? "var(--st-crit)" : "var(--st-ok)"}"></i>$${src === "open" ? "Données ouvertes" : src === "google" ? "Google Weather API" : "Démonstration"}</b>$${src === "open" ? "Météo-France + ECMWF via Open-Meteo" : src === "google" ? "Clé personnelle" : "Données fictives"}$${state.settings.omBase ? '<br><span class="sb-key">🔑 Serveur Open-Meteo personnel</span>' : state.settings.omKey ? '<br><span class="sb-key">🔑 Clé Open-Meteo active (accès abonné, sans limite gratuite)</span>' : ""}`;
         const tb = document.getElementById("themeBtn"), dark = document.documentElement.dataset.theme === "dark";
         tb.innerHTML = dark ? "☀<span> Clair</span>" : "☾<span> Sombre</span>"; tb.title = dark ? "Thème clair" : "Thème sombre";
+        const tm = document.getElementById("themeBtnM"); if (tm) { tm.textContent = dark ? "☀ Passer en thème clair" : "☾ Passer en thème sombre"; tm.onclick = () => tb.onclick(); }
         tb.onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("99ew:theme", t); } catch(x) {} if (atlas) route(); else chrome(); };
         document.getElementById("srcLine").textContent = "Source des prévisions : " + SOURCE_LABEL[fcSource()] + (fcSource() === "open" ? " · licences Etalab 2.0 (Météo-France) et CC BY 4.0 (ECMWF)" : "");
       }
@@ -3646,6 +3817,8 @@ configs:
         if (h[0] === "edit") return viewForm(h[1]);
         if (h[0] === "ev") return viewEvent(h[1], h[2] === "all");
         if (h[0] === "settings") return viewSettings();
+        if (h[0] === "events") return viewEvents();
+        if (h[0] === "alerts") return viewAlerts();
         if (h[0] === "legal") return viewLegal();
         return viewHome();
       }
