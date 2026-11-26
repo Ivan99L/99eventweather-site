@@ -8,7 +8,7 @@ Site : https://99eventweather.com
 
 - `site/` : le site publié (accueil, guide) et l'application sous `site/app/`.
   L'application tient dans un seul fichier HTML, lisible et non minifié : c'est aussi son code source.
-- `docker-compose.yml` : déploiement (Traefik pour le HTTPS, nginx pour les fichiers).
+- `docker-compose.yml` : déploiement (Caddy : HTTPS automatique et fichiers statiques).
 
 ## Licence
 

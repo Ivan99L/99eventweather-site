@@ -1897,12 +1897,12 @@ function viewForm(id){
       <div class="ac"><label class="l" for="f_addr">Adresse du site *</label><input id="f_addr" name="address" value="${esc(v.address)}" required autocomplete="off" placeholder="Commencez à taper : 6 rue…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
         <ul id="sugg" class="sugg" role="listbox" hidden></ul></div></div>
     <p class="note">Suggestions de la Base Adresse Nationale (France) dès 3 caractères. Sans connexion ou sans résultat, saisissez la latitude et la longitude.</p>
-    <div class="f"><div><label class="l" for="f_lat">Latitude (facultatif)</label><input id="f_lat" name="lat" type="number" step="any" value="${e && e.manual ? e.lat : ""}"></div><div><label class="l" for="f_lon">Longitude (facultatif)</label><input id="f_lon" name="lon" type="number" step="any" value="${e && e.manual ? e.lon : ""}"></div></div>
+    <div class="f"><div><label class="l" for="f_lat">Latitude (facultatif)</label><input id="f_lat" name="lat" type="number" step="any" value="${e && e.manual ? esc(e.lat) : ""}"></div><div><label class="l" for="f_lon">Longitude (facultatif)</label><input id="f_lon" name="lon" type="number" step="any" value="${e && e.manual ? esc(e.lon) : ""}"></div></div>
     <fieldset><legend>Phases (heure locale)</legend><div class="f f4">
-      <div><label class="l">Début du montage</label><input type="datetime-local" name="montage" value="${v.montage}" required></div>
-      <div><label class="l">Début de l'événement</label><input type="datetime-local" name="start" value="${v.start}" required></div>
-      <div><label class="l">Fin de l'événement</label><input type="datetime-local" name="end" value="${v.end}" required></div>
-      <div><label class="l">Fin du démontage</label><input type="datetime-local" name="demontage" value="${v.demontage}" required></div></div></fieldset>
+      <div><label class="l">Début du montage</label><input type="datetime-local" name="montage" value="${esc(v.montage)}" required></div>
+      <div><label class="l">Début de l'événement</label><input type="datetime-local" name="start" value="${esc(v.start)}" required></div>
+      <div><label class="l">Fin de l'événement</label><input type="datetime-local" name="end" value="${esc(v.end)}" required></div>
+      <div><label class="l">Fin du démontage</label><input type="datetime-local" name="demontage" value="${esc(v.demontage)}" required></div></div></fieldset>
     <label class="l" for="f_notes">Notes (structures, contraintes du site…)</label><textarea id="f_notes" name="notes" rows="2">${esc(v.notes)}</textarea>
     <fieldset><legend>Seuils d'alerte de cet événement</legend>${thresholdsForm(th)}</fieldset>
     <div class="actions"><button type="submit">Enregistrer</button>${e ? `<a href="#/ev/${e.id}">Annuler</a><button type="button" class="link" id="del">Supprimer l'événement</button>` : ""}</div>
@@ -2529,7 +2529,7 @@ async function viewEvent(id, all){
       <div class="tabpane" data-pane="table"><div class="table-wrap"><table class="hourly"><thead><tr><th>Heure</th><th>Phase</th><th>Niveau</th><th>Ciel</th><th class="n">T°</th><th class="n">Ressenti</th><th class="n">Vent</th><th class="n">Rafales</th><th>Dir.</th><th class="n">Nacelles</th><th class="n">Pluie</th><th class="n">Prob.</th><th class="n">Orage</th><th class="n">Neige</th><th class="n">Hum.</th><th class="n">UV</th><th class="n">Visib.</th></tr></thead><tbody>${hourlyRows(shown, e.lat, e.lon)}</tbody></table></div>
         <p class="note">Unités : °C, km/h, mm/h, %, km. Colonne Nacelles : vent extrapolé à la hauteur de travail. « – » : donnée non fournie par la source.</p></div>
       <div id="tip" class="tip" hidden></div>
-      <p class="note">Prévision reçue le ${fdt(new Date(snap.at))} · ${esc(snap.source)} · SHA-256 <code title="${snap.sha}">${snap.sha.slice(0, 12)}…</code></p>`;
+      <p class="note">Prévision reçue le ${fdt(new Date(snap.at))} · ${esc(snap.source)} · SHA-256 <code title="${esc(snap.sha)}">${esc(snap.sha.slice(0, 12))}…</code></p>`;
     const pk = view.peaks;
     res += nacelleBox(view, th) + `<h2>Recommandations (indicatives)</h2>${view.recs.length ? `<ul class="recs">${view.recs.map(r => `<li class="sev-border-${r.severity}">${badge(r.severity)} <b>${esc(r.headline)}</b><br><span class="note">${esc(r.detail)}</span><br>${esc(r.action)}</li>`).join("")}</ul>` : '<p class="note">Aucun seuil franchi sur la période couverte.</p>'}
       <details class="box"><summary>Taux par rapport aux seuils critiques</summary>${CRITERIA.filter(c => pk[c.key].meter && pk[c.key].enabled).map(c => { const p = pk[c.key];
@@ -2613,7 +2613,7 @@ function printReport(e, d, th, view, snap){
     <table class="kv"><tr><th>Prévision reçue le</th><td>${fdt(new Date(snap.at))} (UTC : ${snap.at})</td></tr><tr><th>Source</th><td>${esc(snap.source)}</td></tr>
     <tr><th>Lieu</th><td>${esc(e.formatted)} (${e.lat.toFixed(4)}, ${e.lon.toFixed(4)})</td></tr>
     <tr><th>Phases</th><td>Montage ${fdt(d.montage)} · Exploitation ${fdt(d.start)} → ${fdt(d.end)} · Fin démontage ${fdt(d.demontage)}</td></tr>
-    <tr><th>Empreinte des données brutes (SHA-256)</th><td><code>${snap.sha}</code></td></tr><tr><th>Rapport édité le</th><td>${fdt(new Date())}</td></tr></table>
+    <tr><th>Empreinte des données brutes (SHA-256)</th><td><code>${esc(snap.sha)}</code></td></tr><tr><th>Rapport édité le</th><td>${fdt(new Date())}</td></tr></table>
     ${demoMode() ? '<p class="msg err">DONNÉES FICTIVES – MODE DÉMO. Ce rapport n\'a aucune valeur.</p>' : ""}
     <h2>Seuils appliqués</h2><ul>${CRITERIA.map(c => `<li>${c.label} : ${th[c.key].enabled ? `${th[c.key].levels.map(g).join(" / ")} ${c.unit}` : "désactivé"}${c.key === "nacelle" ? ` (hauteur ${g(th.nacelle.height)} m, terrain ${th.nacelle.terrain}, ×${view.factor.toFixed(2)})` : ""}</li>`).join("")}</ul>
     <h2>Synthèse</h2><p>Niveau global : ${SEV_LABEL[view.overall]} — Montage ${SEV_LABEL[view.phases.montage]} · Exploitation ${SEV_LABEL[view.phases.exploitation]} · Démontage ${SEV_LABEL[view.phases.demontage]}</p>
@@ -2629,7 +2629,7 @@ function journalTable(id){
   if (!jl.length) return '<p class="note">Aucun relevé enregistré.</p>';
   return `<p class="note">Journal des relevés : ${jl.length} entrée(s), horodatées par l'horloge de cet ordinateur. Chaque entrée garde l'empreinte SHA-256 de la réponse brute de la source et une empreinte chaînée avec la précédente. Les ${MAX_SNAPS} derniers relevés complets restent téléchargeables ; exportez une sauvegarde complète (Réglages) pour tout conserver.</p>
     <p class="note" id="jCheck"></p>
-    <div class="table-wrap"><table><thead><tr><th>Relevé</th><th>Niveau</th><th class="n">Rafale max</th><th>Empreinte</th></tr></thead><tbody>${jl.slice().reverse().map(j => `<tr><td>${fdt(new Date(j.at))}</td><td>${j.level ? SEV_LABEL[j.level] : "–"}</td><td class="n">${j.gust ?? "–"}</td><td><code title="${j.sha}">${j.sha.slice(0, 10)}…</code>${raws.has(j.sha) ? ` <a href="#" data-raw="${j.sha}">brut</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+    <div class="table-wrap"><table><thead><tr><th>Relevé</th><th>Niveau</th><th class="n">Rafale max</th><th>Empreinte</th></tr></thead><tbody>${jl.slice().reverse().map(j => `<tr><td>${fdt(new Date(j.at))}</td><td>${j.level ? SEV_LABEL[j.level] : "–"}</td><td class="n">${j.gust ?? "–"}</td><td><code title="${esc(j.sha)}">${esc(j.sha.slice(0, 10))}…</code>${raws.has(j.sha) ? ` <a href="#" data-raw="${esc(j.sha)}">brut</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function downloadJson(obj, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], {type:"application/json"})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 function viewSettings(){
@@ -2671,7 +2671,7 @@ function viewSettings(){
       const intact = d.sha256 ? (await sha256(JSON.stringify(body))) === d.sha256 : null;
       if (!confirm(`Restaurer ${d.events.length} événement(s) exporté(s) le ${fdt(new Date(d.exportedAt))} ? Les données actuelles de ce navigateur seront remplacées.${intact === false ? "\n\nAttention : l'empreinte ne correspond pas, le fichier a été modifié après l'export." : ""}`)) return;
       state.events = body.events; state.journal = body.journal; state.snaps = body.snaps;
-      state.settings = Object.assign({}, state.settings, body.settings, {apiKey:state.settings.apiKey, omKey:state.settings.omKey});
+      state.settings = Object.assign({}, state.settings, body.settings, {apiKey:state.settings.apiKey, omKey:state.settings.omKey, omBase:state.settings.omBase});   // clés et serveur restent ceux de ce navigateur : un fichier tiers ne peut pas rediriger les requêtes
       if (save()) { msg.textContent = `Sauvegarde restaurée${intact ? " (empreinte vérifiée)" : intact === false ? " (empreinte NON conforme)" : ""}.`; chrome(); }
     } catch(x) { msg.textContent = x.message; }
     ev.target.value = "";
