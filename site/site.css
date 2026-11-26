@@ -1,3 +1,5 @@
+@font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
   --bg:#F3F6F5; --panel:#fff; --ink:#16211E; --muted:#5F6C68; --line:#E2E8E6;
   --teal:#0E9F8E; --teal-dark:#0B8476; --teal-soft:#E3F5F1; --warn-bg:#FFF3E0; --warn:#8A4A00;
@@ -90,3 +92,7 @@ pre{background:#10201C;color:#D7F2EB;border-radius:16px;padding:16px 18px;overfl
 pre code{background:none;color:inherit;padding:0}
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.doc{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;flex-wrap:wrap}}
 @media (max-width:620px){.grid{grid-template-columns:1fr}.nav nav a.hide-m{display:none}.hero{padding:44px 0 24px}section{padding:44px 0}.cta-box{padding:28px 20px}}
+
+.doc.legal{grid-template-columns:minmax(0,780px);justify-content:center}
+.doc.legal h2{margin-top:32px}
+.doc.legal ul{padding-left:20px}

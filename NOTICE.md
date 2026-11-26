@@ -16,7 +16,7 @@ se présenter comme une version officielle. Le nom « 99EventWeather » peut ser
 ## Composants tiers
 
 - Leaflet 1.9.4, intégré à l'application : licence BSD-2-Clause, © Volodymyr Agafonkin et contributeurs.
-- Police Inter, chargée depuis Google Fonts : SIL Open Font License 1.1.
+- Police Inter, intégrée au site (`site/fonts/`) : SIL Open Font License 1.1, © The Inter Project Authors.
 
 ## Données
 
