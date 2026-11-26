@@ -1333,6 +1333,9 @@ td.sky{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .sb-brand b.wm{font-size:1.18rem}
 .a-brand .wm{font-size:1.05rem}
 @media (max-width:900px){.sb-brand b.wm{font-size:1.02rem}.a-brand::before{border-radius:8px}}
+.ev-acts{margin:4px 0 12px;gap:8px}
+button.ghost.danger{color:var(--err)}
+button.ghost.danger:hover{background:var(--err-bg);border-color:var(--err)}
 
 </style>
 </head>
@@ -1933,7 +1936,7 @@ function viewForm(id){
   });
   sug.addEventListener("mousedown", ev => { const li = ev.target.closest("li[data-i]"); if (li) { ev.preventDefault(); choose(+li.dataset.i); } });
   addr.addEventListener("blur", () => setTimeout(closeSug, 150));
-  if (e) document.getElementById("del").onclick = () => { if (confirm(`Supprimer « ${e.name} » et son historique local ?`)) { state.events = state.events.filter(x => x.id !== e.id); delete state.snaps[e.id]; save(); location.hash = "#/"; } };
+  if (e) document.getElementById("del").onclick = () => deleteEvent(e);
   form.onsubmit = async ev => {
     ev.preventDefault(); err.classList.add("hidden");
     try {
@@ -2485,6 +2488,12 @@ function kpis(v, th){
     <div><span>Pluie cumulée</span><b>${num(v.rainTotal, "mm", 1)}</b><small>max ${pv("rain", "mm/h", 1)}</small></div></div>`;
 }
 
+function deleteEvent(e){
+  if (!confirm(`Supprimer « ${e.name} » ?\n\nSes relevés et son journal horodaté seront effacés de ce navigateur. Si vous en avez besoin comme preuve, exportez d'abord une sauvegarde (Réglages).`)) return;
+  state.events = state.events.filter(x => x.id !== e.id); delete state.snaps[e.id]; if (state.journal) delete state.journal[e.id];
+  save(); location.hash = "#/";
+}
+
 /* ---------- Détail d'un événement ---------- */
 let evTab = "vent";
 async function viewEvent(id, all){
@@ -2499,6 +2508,7 @@ async function viewEvent(id, all){
   const aside = `<aside aria-label="Événement et réglages">
     <p><a href="#/">← Carte des événements</a></p>
     <h1 class="title">${esc(e.name)}</h1><p class="note">${esc(e.formatted)}</p>
+    <div class="actions ev-acts"><a class="btn ghost small" href="#/edit/${e.id}">Modifier</a><button type="button" class="ghost small danger" id="bDel">Supprimer</button></div>
     <div class="phase-list"><div class="ph-montage"><span>Montage</span><b>${fday(d.montage)} ${fhour(d.montage)}</b></div>
       <div class="ph-exploitation"><span>Exploitation</span><b>${fday(d.start)} ${fhour(d.start)} → ${fday(d.end)} ${fhour(d.end)}</b></div>
       <div class="ph-montage"><span>Fin du démontage</span><b>${fday(d.demontage)} ${fhour(d.demontage)}</b></div></div>
@@ -2549,6 +2559,7 @@ async function viewEvent(id, all){
     el.onclick = go; el.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } };
   });
   try { const pend = sessionStorage.getItem("99ew:day"); if (pend && view) { sessionStorage.removeItem("99ew:day"); const row = [...app.querySelectorAll("tr.day-row")].find(r => r.dataset.day === pend); if (row) setTimeout(() => row.scrollIntoView({block:"start"}), 50); } } catch(x) {}
+  document.getElementById("bDel").onclick = () => deleteEvent(e);
   document.getElementById("bRefresh").onclick = async () => { try { await refresh(e); } catch(x) { alert(x.message); } route(); };
   if (snap) {
     document.getElementById("bPrint").onclick = () => window.print();
